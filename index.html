@@ -59,12 +59,12 @@ const CONFIG = {
   volume: 0.45,          // volume generale effetti (0..1)
   transition: 0.4,       // durata (s) di mezza dissolvenza a blocchi tra scene
   auguri:  { waves: [2, 3, 3, 4], speed: 0.17, speedUp: 0.035, waveGap: 1.6, avanzamento: 0.9 }, // somma waves = auguri da respingere; speed = profondità percorsa al secondo (0 orizzonte, 1 davanti a te)
-  cenone:  { actions: 5, respawn: [1, 2, 2, 3] },
-  domande: { durata: 15, gapStart: 1.05, gapEnd: 0.28, speedStart: 95, speedEnd: 215, maxOnScreen: 8, finalSpeed: 74, spiraglio: 44 }, // spiraglio = px liberi accanto alla domanda finale // raffica: sempre più domande, sempre più veloci
+  cenone:  { minimoMosse: 8, intervalloInizio: 1.3, intervalloFine: 0.75, accelera: 14, doppia: 4, maxDurata: 25, gonfiore: 0.012 }, // svuota il piatto: il cibo arriva sempre più in fretta; maxDurata = poi finisce comunque
+  domande: { durata: 15, gapStart: 1.05, gapEnd: 0.28, speedStart: 95, speedEnd: 215, maxOnScreen: 8, finalSpeed: 165, spiraglio: 44, cuori: 4 }, // spiraglio = px liberi accanto alla domanda finale // raffica: sempre più domande, sempre più veloci
   tombola: { uguali: 2, altri: 3, tempo: 2.0 }, // cartella casuale 1-90; 'uguali' estratti sono sulla cartella, 'altri' no; tempo = secondi per i numeri che non hai
-  sorriso: { start: 0.35, decay: 0.12, decayGrow: 0.05, tap: 0.075, durata: 7 }, // bisogna RIEMPIRE la barra entro 'durata' secondi
+  sorriso: { start: 0.3, decay: 0.14, decayGrow: 0.03, tap: 0.095, resistenza: 0.6, durata: 8 }, // servono ~8 tocchi/s costanti; più la barra è piena, più resiste // bisogna RIEMPIRE la barra entro 'durata' secondi
   fuga:    { speed: 52, pausaInizio: 1.7, pausaFine: 0.45, avvisoInizio: 0.8, avvisoFine: 0.42, sguardo: 1.3, grazia: 0.15, respinta: 52 }, // più ti avvicini alla porta, più spesso e più in fretta si girano
-  finale:  { attesaVittoria: 2.0, pausaCapodanno: 2.4, attesaSaluti: 3.4 }, // pausaCapodanno = durata dei puntini di sospensione
+  finale:  { attesaVittoria: 2.0, pausaCapodanno: 2.4, attesaSaluti: 8.5, lampi: [0.7, 3.1, 5.6], svelamento: 3.6 }, // lampi = secondi dei fulmini; svelamento = durata della comparsa lenta della domanda // pausaCapodanno = durata dei puntini di sospensione
   sito: 'https://wideopencomunicazione.it',
   brand: { azzurro: '#6dbee5', azzurroScuro: '#51a7cc', bianco: '#ffffff', nero: '#000000', font: 'Figtree, system-ui, sans-serif' }, // schermata finale Wide Open (non pixel art)
   text: {
@@ -74,13 +74,13 @@ const CONFIG = {
       reply: 'A TE E FAMIGLIA!', greets: ['AUGURI!', 'AUGURIII!', 'BUON NATALE!', 'AUGURONI!', 'AUGURI A TE!'],
       win: 'AUGURI SOPRAVVISSUTI.', win2: 'E non sei ancora arrivat{o|a}.', counter: 'AUGURI' },
     campanello: { l1: 'SEI ARRIVAT{O|A}.', l2: 'SUONA.', eccoti: 'ECCOTIIII!' },
-    cenone: { l1: 'È ORA DI CENA.', voice: 'NON HAI MANGIATO NIENTE!', hint: 'FAI SPAZIO NEL PIATTO!', sub: 'TRASCINA VIA IL CIBO', end: 'MA NON HAI MANGIATO NIENTE!' },
+    cenone: { l1: 'È ORA DI CENA.', voice: 'NON HAI MANGIATO NIENTE!', hint: 'SVUOTA IL PIATTO!', sub: 'TRASCINA VIA IL CIBO', empty: 'PIATTO VUOTO!', count: 'NEL PIATTO', end: 'MA NON HAI MANGIATO NIENTE!' },
     domande: { l1: 'HAI FINITO DI MANGIARE.', l2: 'ORA COMINCIANO LE DOMANDE.', l3: 'SCHIVALE!', hint: '< TRASCINA >',
       list: ['MA QUANDO TI SPOSI?', 'IL LAVORO COME VA?', 'E {LA FIDANZATINA|IL FIDANZATINO}?', 'QUANDO CI PORTI UN NIPOTINO?', 'MA QUANTO GUADAGNI?', 'NON SEI TROPPO GRANDE PER I LEGO?', 'QUANDO TI SISTEMI?', 'MA MANGI ABBASTANZA?', '{LA TUA EX SI È SPOSATA|IL TUO EX SI È SPOSATO}, SAI?', 'TUA CUGINA HA COMPRATO CASA!', 'ANCORA IN AFFITTO?', 'MA CHE LAVORO FAI, ESATTAMENTE?', 'HAI VISTO COM\'È BRAVO TUO CUGINO?', 'E I CAPELLI? LI TAGLI MAI?'],
-      raffica: 'RAFFICA!', hits: 'COLPI',
+      raffica: 'RAFFICA!', lose: 'INTERROGATORIO SFIANCANTE!',
       fixed: 'HAI MESSO SU QUALCHE CHILO?', final: 'MA QUANDO TI SISTEMI?!', win: 'INTERROGATORIO SUPERATO.', after: 'COMUNQUE SEI DIMAGRIT{O|A}.' },
-    tombola: { l1: 'BOSS FIGHT: LA ZIA.', l2: 'NON PERDE DAL 1987.', hint: 'SEGNA I NUMERI!', estratto: 'ESTRATTO', bar: 'VITTORIA',
-      almost: 'STAI PER VINCERE!', none: 'NON CE L\'HAI', prev: 'USCITI', scream: 'TOMBOLAAAAAA!', lose: 'LA ZIA VINCE.', lose2: 'COME SEMPRE.', boss: 'ZIA  LV 99' },
+    tombola: { l1: 'BOSS FIGHT: LA ZIA.', l2: 'NON PERDE DAL 1987.', hint: 'SEGNA I NUMERI!', estratto: 'ESTRATTO', bar: 'CARTELLA',
+      almost: 'STAI PER VINCERE...', none: 'NON CE L\'HAI', prev: 'USCITI', scream: 'TOMBOLAAAAAA!', lose: 'LA ZIA VINCE.', lose2: 'COME SEMPRE.', boss: 'ZIA  LV 99' },
     regalo: { l1: 'È IL MOMENTO DEI REGALI!', open: 'APRI!', socks: 'UN PAIO DI CALZINI.', ask: 'TI PIACCIONO?', hint: 'MANTIENI IL SORRISO!', tap: 'TAP RAPIDI: RIEMPI LA BARRA!', bar: 'SORRISO', end: 'MA CERTO CHE MI PIACCIONO!', nope: 'NON È VERO!' },
     fuga: { l1: 'È ORA DI ANDARE.', l2: 'MA NON FARTI NOTARE.', h1: 'TIENI PREMUTO PER AVANZARE.', h2: 'RILASCIA PER FERMARTI.',
       caught: ['MA GIÀ VAI VIA?', 'NON PRENDI UN AMARO?', 'ASPETTA, TI DO GLI AVANZI!', 'NON HAI SALUTATO TUTTI!'] },
@@ -158,7 +158,7 @@ function makeSpr(rows) {
 const sprCache = new Map();
 function spr(key, fn) { let s = sprCache.get(key); if (!s) { s = makeSpr(fn()); sprCache.set(key, s); } return s; }
 function draw(s, x, y, k = 3, o = {}) { // ancoraggio di default: in basso al centro
-  const w = s.w * k, h = s.h * k * (o.sy || 1);
+  const w = s.w * k * (o.sx || 1), h = s.h * k * (o.sy || 1);
   const dx = Math.round(x - w * (o.ax ?? 0.5)), dy = Math.round(y - h * (o.ay ?? 1));
   const img = o.white ? s.wc : s.c;
   if (o.flip) { g.save(); g.translate(dx + w, dy); g.scale(-1, 1); g.drawImage(img, 0, 0, w, h); g.restore(); }
@@ -220,56 +220,449 @@ function relSpr(vi, mode = 'front', frame = 0) {
   });
 }
 
-/* Ritratti dettagliati per la scelta del personaggio (stile schermata anni '80) */
-function portraitRows(fem, blink) {
-  const PW = 24, PH = 30, a = Array.from({ length: PH }, () => Array(PW).fill(-1));
-  const set = (x, y, c) => { if (x >= 0 && x < PW && y >= 0 && y < PH) a[y][x] = c; };
-  const rect = (x, y, w, h, c) => { for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) set(i, j, c); };
-  const ell = (cx, cy, rx, ry, c, jmax = PH) => { for (let j = 0; j < Math.min(PH, jmax); j++) for (let i = 0; i < PW; i++) { const dx = (i + .5 - cx) / rx, dy = (j + .5 - cy) / ry; if (dx * dx + dy * dy <= 1) set(i, j, typeof c === 'function' ? c(i, j) : c); } };
-  const hairC = (i, j) => i < 8 ? ((i * 3 + j * 5) % 7 === 0 ? 4 : 3) : i > 16 ? 1 : ((i * 3 + j * 5) % 7 === 0 ? 3 : 2);
-  if (fem) { ell(12, 12, 9.4, 10, hairC); rect(3, 13, 18, 11, 2); for (let j = 12; j < 24; j++) { set(3, j, 1); set(4, j, j % 4 ? 2 : 3); set(5, j, 2); set(18, j, 1); set(19, j, 1); set(20, j, 1); } }
-  // spalle e cappotto
-  const coat = fem ? 3 : 2, coatHi = fem ? 4 : 3, coatLo = fem ? 2 : 1;
-  for (let j = 22; j < PH; j++) { const half = 7 + (j - 22); rect(12 - half, j, half * 2, 1, coat); set(12 - half, j, coatHi); set(13 - half, j, coatHi); set(11 + half, j, coatLo); set(10 + half, j, coatLo); }
-  for (let k = 0; k < 6; k++) { set(8 - k, 23 + k, coatLo); set(15 + k, 23 + k, coatLo); }
-  set(11, 26, 4); set(11, 28, 4);
-  rect(10, 17, 4, 3, 3); set(13, 17, 2); set(13, 18, 2); set(13, 19, 2);
-  // sciarpa a righe
-  const st = fem ? 2 : 3;
-  rect(6, 20, 12, 3, 4); for (let i = 7; i < 18; i += 3) rect(i, 20, 1, 3, st);
-  rect(13, 23, 3, 5, 4); set(14, 24, st); set(14, 26, st); set(13, 28, 4); set(15, 28, 4);
-  // testa
-  ell(12, 11, 6.6, 7.6, (i, j) => i >= 17 || j >= 18 ? 3 : 4);
-  set(5, 11, 3); set(5, 12, 3); set(18, 11, 3); set(18, 12, 3); set(5, 12, 2); set(18, 12, 2);
-  // occhi e sopracciglia
-  for (const ex of [8, 14]) {
-    if (blink) { set(ex, 12, 1); set(ex + 1, 12, 1); }
-    else { set(ex, 11, 0); set(ex + 1, 11, 0); set(ex, 12, 0); set(ex + 1, 12, 0); set(ex + (ex === 8 ? 1 : 0), 11, 1); }
-    if (fem) { set(ex, 9, 1); set(ex + 1, 9, 1); if (!blink) set(ex === 8 ? 7 : 16, 10, 0); }
-    else { set(ex - (ex === 8 ? 1 : 0), 9, 1); set(ex, 9, 1); set(ex + 1, 9, 1); if (ex === 14) set(16, 9, 1); }
-  }
-  set(12, 13, 3); set(11, 14, 3);
-  set(7, 14, 3); set(16, 14, 3);
-  if (fem) { set(10, 15, 1); set(13, 15, 1); set(11, 16, 2); set(12, 16, 2); set(5, 14, 4); set(18, 14, 4); }
-  else { set(10, 15, 1); set(13, 15, 1); set(11, 16, 1); set(12, 16, 1); }
-  // capelli
-  if (fem) {
-    ell(12, 7.5, 8, 6, hairC, 9);
-    for (let k = 0; k < 6; k++) set(7 + k, 8 + (k > 3 ? 1 : 0), 2);
-    set(6, 9, 2); set(6, 10, 2); set(17, 9, 1); set(17, 10, 1);
-    for (const [x, y, c] of [[16, 0, 4], [16, 2, 4], [17, 1, 4], [18, 1, 3], [19, 1, 4], [20, 0, 4], [20, 2, 4]]) set(x, y, c);
-  } else {
-    ell(12, 6.4, 7.6, 5.4, hairC, 8);
-    for (const [x, y, c] of [[7, 1, 3], [9, 0, 3], [11, 1, 3], [13, 0, 2], [15, 1, 2], [16, 2, 1]]) set(x, y, c);
-    for (let i = 6; i <= 17; i++) if (i % 3) set(i, 8, i > 15 ? 1 : 2);
-    set(5, 8, 2); set(5, 9, 2); set(5, 10, 1); set(18, 8, 1); set(18, 9, 1); set(18, 10, 1);
-  }
-  // contorno nero esterno
-  const b = a.map(r => r.slice());
-  for (let j = 0; j < PH; j++) for (let i = 0; i < PW; i++) if (b[j][i] < 0 && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => (b[j + dy] || [])[i + dx] >= 0)) a[j][i] = 0;
-  return a.map(r => r.map(c => c < 0 ? '.' : String(c)).join(''));
+/* Ritratti per la scelta del personaggio, risoluzione da schermata arcade.
+   Solo qui la palette si allarga a 17 rossi: i 5 del gioco (0, 4, 8, 12, g) più le sfumature intermedie.
+   Ricavati dalle due foto: sfondo rimosso, pelle e capelli separati, retinatura leggera, occhi ritoccati a mano.
+   80x106 pixel; caratteri 0-9 a-g = indice in PORTRAIT_RAMP, '.' trasparente; 'mb'/'fb' = occhi chiusi. */
+const PORTRAIT_RAMP = ["#23060b", "#30080e", "#3e0a12", "#4c0b15", "#590d18", "#6c121f", "#7e1726", "#901c2d", "#a32134", "#b12a3d", "#c03346", "#ce3c50", "#dc4559", "#e56979", "#ee8d9a", "#f6b1ba", "#ffd5da"];
+const PORTRAITS = {
+  m: [
+    '................................000000000000000000..............................',
+    '............................000000000000000000000000............................',
+    '.........................0000000000000000000000000000...........................',
+    '.......................000000000100000000000000000000...........................',
+    '.....................000000000000000000000000000000000..........................',
+    '...................0000000000000000000000000000000001000........................',
+    '..................000000000000000000000001000000000000000.......................',
+    '.................00000000001211010001000101010000000000000......................',
+    '...............0000000000001210000010100011111010000000000......................',
+    '..............000000001000111111111111111122211110100010000.....................',
+    '..............0000001100011212121111123321111101110111000000....................',
+    '...............0001221101122222221212344411110111122211000000...................',
+    '...............00113221101121112122223332211000111232100000100..................',
+    '................01233221123322212344334322211011123321111111100.................',
+    '................012323221232222323454433343211122332121101011200................',
+    '................0233344322212244433344434443323333324321111133310...............',
+    '...............012233443111222354432232223333334333444321112343200..............',
+    '...............0223444433333334344422232235454544344443321114444310.............',
+    '...............03323332334444433343322234688777654344333221234344200............',
+    '..............013233322345544333334444569abbbaaa9744444322322334532100..........',
+    '..............0332233224444434444556689abcccccbbbb554544444422244322110.........',
+    '.............013423232334454566899abccccccdddccccba556666664433354441110........',
+    '.............024332223332456799abccccdcddddddddccca6568988663324565401110.......',
+    '............0244333244433468aabbccddddddedededdddcc968aaa9964345545311110.......',
+    '............034333234544368aabbccddddddedeeeeededdcb6abbaaa96554322100120.......',
+    '...........0243232334554569abbccddedeeeeeeeeeeeeeddc9bcbbbba96544311101210......',
+    '..........02433222233445569bbccddddeeeeeeeeeefeeeedcbdccbbbba9654311011110......',
+    '..........0343323233433446abccddddeeeeeefefefffeeeecdddccbbba9544221122110......',
+    '.........02554333334443448abcccddddeeeeeeeefefeeeededdddccbba8444323322210......',
+    '.........03554333344444469bcccddddeeeeeeeefffefeeeeeeeedddccb96553433221110.....',
+    '.........0455545443545569abccdcddddeeeeeeeefefeeeeeeeeddddccbb9654332211110.....',
+    '.........054544454455569abccdcdcddddeeeeeefefffeeeeeeeeddddccba754444211220.....',
+    '.........05655444345458aabbccccccddddeeeeeefefeeeeeeddddcdcccba964233312120.....',
+    '.........03675444355459abbccccccddeeeeeefefffffeeeeeeddddcdccbb9643242222200....',
+    '..........05a7444455469aabbbbccddeeeefefefefffffeeeeddddcccdccba642223222200....',
+    '...........00a545566679aaabbbabcdefffffffffffffffffeeddddcccdcba853222223210....',
+    '............0964455568999aaa8889abdeffffffffffffffffeeddccccccba854322222200....',
+    '............0a754554579899a76565558bceffgfgfgfgffffffeeedccbccb9855442222210....',
+    '............0a85554447877899976666668acfggggggggffffedcbaaaabba8754443121110....',
+    '...........0aa85554358879ceeddca987668bdggggggggecca966555669a97653332222110....',
+    '...........09a654543588adeeecbaaabbcaabdeggggggfaa98666556788986642322122200....',
+    '............0a75554478bcdddb99aaaaccddeeffggggfeba976689bcddc966533342222210....',
+    '............0a76554589cddec98b9444bcdddefffggfeeddcbaaaabdeeeea6633453221200....',
+    '...........0ac9765569addeec9c0000000eddeffffgfeddddbb444a9bdeed9634443212210....',
+    '...........0adb755579cddddcbc4g80gg4eeddeeefeeddddd00000007bddda64442212220.....',
+    '...........0aec98558acddeedcccg848gdddcddeeeeddcddf4g80gg4a9dddb74442122310.....',
+    '...........0aecca669addeeeddcdccccceddccddddddccccdfg848gdccdedb75332223210.....',
+    '...........0added67aadddeeeeeeeefeeddcccdddddcccddddccccccbceddb8543223320......',
+    '............0edfe87aaddedeeeeeeeeeddcccccddddcbcccdeeedcbbcdddcb863323330.......',
+    '............0deefd8aadddeeeeeeeeeddddcccdddddcccccddeeedddddeddb964334440.......',
+    '............0addeeddaddeeeeeeeeeeeeedccccddddcbccddddededededdcb984645660.......',
+    '............04ddddedadeeeeeeeeeeeeeeeddcddeddcccdeeeeeededededdba85ddbb50.......',
+    '.............0cdcbacdeeeeeeeeeeeefeeddcdcdddccbcceeeeeeedededdcb96addcb30.......',
+    '.............09ddddcddeefffefefefefeeddcddeddcccdefefeeeeeeeeddbaaddcb90........',
+    '..............0cdeeeddeeefffefefffeeddcccdddccbcdeefefeeeeeeddcbadccbb40........',
+    '..............06deffedeefffffffffffeedccddeddcbcdefefffeeeeeedcbaaabca0.........',
+    '...............0beeedcdeefffffffffffdbbcddeedcaaceefefeeeeeeddcbbcbcb60.........',
+    '...............04deedceeffffffffffffcbcdeeffedc9befffefeeeeeedcbedcba0..........',
+    '................04cedcdeefeffffffgffcddeeffgffdbbfffffefeeeeddbcdecb30..........',
+    '.................028bcddeeffffffgggfeeeeffgggfeddffffffefeeddcbcddc60...........',
+    '..................005cddeeeffffgfgffeeeeefgffeeedeffefefeeddccbdcc90............',
+    '...................04cddeeffffffgffeeeeeefffeeeeeefffffeeeedcbbcc70.............',
+    '...................02cdddeefffffffeeeeefffffeededeefffeeeedcba4400..............',
+    '....................0cddedeefffffeeeeeefffgffeeeeeeefeeeeddbb930................',
+    '....................0bdeddeeefffeeeeeeeffgfgeeeeeeeeeeeeddcbb820................',
+    '....................0adeedeefffffefeeeefffggfeeeeeeeeeeddccbb620................',
+    '....................08cedddeefefefeeeeeeefefeeeeeeeeeeddccbca60.................',
+    '....................04cdeddeeefeffeeeeeefeeefeedeeeeeeedcbcba40.................',
+    '.....................0bddddeeeefeeeedddeeeeeeedddeeededdbbbb930.................',
+    '.....................08dedddeefeeedca9abccccdcddddeeeddccbcb70..................',
+    '.....................02cdddddeeeedbb66665666666accdeddccbcba30..0000000.........',
+    '......................08dddddeeeedcbb999abca966abbddedcbcbb61000111121100...0000',
+    '......................02bddddeeeddccccccbbababbbbcddddcbbb9301111111111100000111',
+    '.......................05cdcddeeeeeddddcdcccccccccdddccbba4010111011111111111111',
+    '........................0bcccddeeeeeddddddddcdcccdddccbba91000000101010101011101',
+    '........................0accddddeeeeeeedededdddddddccbbaa81000000010101010101010',
+    '.......................06abccddedeeeeeeededdddddddccbbaa981000000000000000000000',
+    '.......................089cccdddeeeeeeeeeeeeeeeddddcbbbaa71000000013200000000000',
+    '.....................00659bccddddeeeeeeeeeeeeeddddcbbaaa961000000015400000000000',
+    '....................046538bbccddedeeeeeeeeeeeddddccbbaaa962110000000000000001000',
+    '..................00664228bcbccddddeeeeeeeeeddddccbbaaa9861100000000000000000000',
+    '.................066311128bbccccddeeeefffeeeedddcbbabaa9862110100010111000100000',
+    '...............00732211128abccbccddeeeefefeedddcbbaaaaa9861111000000010000000000',
+    '..............059421111227bbcccbcdeeeefefeeeeddcbaabbaa9862111101000000010001000',
+    '.............0695111111226abbcccbcdedeeeeededdcbaaabaa99751111110000000000000000',
+    '..........0007862111111225abbccbbbcddddddddddcbaa9aabaa9742111111010001010101010',
+    '.......00012332111111112259bbcbbbbbcccccccccccba9aaaaa99741111111100000001010101',
+    '.....002332111211111111224aabbcbbbccdddcdccccbbaa9aaaaa8642111111111101010101010',
+    '.00002332210011101110112249aabbbbbbccdddcdcccbaa9aaaaa98631101010101000000000000',
+    '0111123222211111111111122399bbcbbbbcdddddcdccbb99aaaaa98631110111010101010001010',
+    '2210022111111111111111122379abbbbbbbcdddddccbba99aaaaa97621101010101000101000000',
+    '1110111111111111111111112379abbbbbbbccdddccccba9aabaa996621111101010100010101000',
+    '01010111111111011111111112699abbbbabbccdccccbba99aaa9986411100010000000101000000',
+    '1010111111111111111111112268aabbbbbbbccccccbbaa9aaaa9876311110101010001010100010',
+    '01010111111101011111111112379aabbbabbcbcccbbba99aaaa9866211100010100000100000001',
+    '10111111111110111111111122369abbbbbabbcbcbbbbaa9aaa98765211010101010101010101010',
+    '011111111111001111110101122679ababababbbbbaaaa9999997664110100010000000000000000',
+    '101111111110001111111111112468aababaaababaaaa99999987663111000101000001000101010',
+    '1111111101000111111111011213689aabaaaaaaaaaa999999886642110000000000000000000100',
+    '1111111111100111111111101121569aaaaaaaa9a9a9999998866641111010001000000000101010',
+    '11111101010001111111000111113689aaa999998999898888766521010000000000000000000000',
+    '11111111101011111111101011112579aaa998888888888887666421101010000000000000000010',
+    '11111111010001111101110101111368999988777777777876665311100000000000000000000000',
+    '21111111111011111111111111112167999887766666667766654210100010000000000000001000',
+    '11111111010101111101010101111136888876666666666666553101000000000000000000000000',
+    '11111111101011111010101011111126788766666666666655543010000000000000000000000000'],
+  mb: [
+    '................................000000000000000000..............................',
+    '............................000000000000000000000000............................',
+    '.........................0000000000000000000000000000...........................',
+    '.......................000000000100000000000000000000...........................',
+    '.....................000000000000000000000000000000000..........................',
+    '...................0000000000000000000000000000000001000........................',
+    '..................000000000000000000000001000000000000000.......................',
+    '.................00000000001211010001000101010000000000000......................',
+    '...............0000000000001210000010100011111010000000000......................',
+    '..............000000001000111111111111111122211110100010000.....................',
+    '..............0000001100011212121111123321111101110111000000....................',
+    '...............0001221101122222221212344411110111122211000000...................',
+    '...............00113221101121112122223332211000111232100000100..................',
+    '................01233221123322212344334322211011123321111111100.................',
+    '................012323221232222323454433343211122332121101011200................',
+    '................0233344322212244433344434443323333324321111133310...............',
+    '...............012233443111222354432232223333334333444321112343200..............',
+    '...............0223444433333334344422232235454544344443321114444310.............',
+    '...............03323332334444433343322234688777654344333221234344200............',
+    '..............013233322345544333334444569abbbaaa9744444322322334532100..........',
+    '..............0332233224444434444556689abcccccbbbb554544444422244322110.........',
+    '.............013423232334454566899abccccccdddccccba556666664433354441110........',
+    '.............024332223332456799abccccdcddddddddccca6568988663324565401110.......',
+    '............0244333244433468aabbccddddddedededdddcc968aaa9964345545311110.......',
+    '............034333234544368aabbccddddddedeeeeededdcb6abbaaa96554322100120.......',
+    '...........0243232334554569abbccddedeeeeeeeeeeeeeddc9bcbbbba96544311101210......',
+    '..........02433222233445569bbccddddeeeeeeeeeefeeeedcbdccbbbba9654311011110......',
+    '..........0343323233433446abccddddeeeeeefefefffeeeecdddccbbba9544221122110......',
+    '.........02554333334443448abcccddddeeeeeeeefefeeeededdddccbba8444323322210......',
+    '.........03554333344444469bcccddddeeeeeeeefffefeeeeeeeedddccb96553433221110.....',
+    '.........0455545443545569abccdcddddeeeeeeeefefeeeeeeeeddddccbb9654332211110.....',
+    '.........054544454455569abccdcdcddddeeeeeefefffeeeeeeeeddddccba754444211220.....',
+    '.........05655444345458aabbccccccddddeeeeeefefeeeeeeddddcdcccba964233312120.....',
+    '.........03675444355459abbccccccddeeeeeefefffffeeeeeeddddcdccbb9643242222200....',
+    '..........05a7444455469aabbbbccddeeeefefefefffffeeeeddddcccdccba642223222200....',
+    '...........00a545566679aaabbbabcdefffffffffffffffffeeddddcccdcba853222223210....',
+    '............0964455568999aaa8889abdeffffffffffffffffeeddccccccba854322222200....',
+    '............0a754554579899a76565558bceffgfgfgfgffffffeeedccbccb9855442222210....',
+    '............0a85554447877899976666668acfggggggggffffedcbaaaabba8754443121110....',
+    '...........0aa85554358879ceeddca987668bdggggggggecca966555669a97653332222110....',
+    '...........09a654543588adeeecbaaabbcaabdeggggggfaa98666556788986642322122200....',
+    '............0a75554478bcdddb99aaaaccddeeffggggfeba976689bcddc966533342222210....',
+    '............0a76554589cddec98b9444bcdddefffggfeeddcbaaaabdeeeea6633453221200....',
+    '...........0ac9765569addeec9c0000000eddeffffgfeddddbb444a9bdeed9634443212210....',
+    '...........0adb755579cddddcbcc44444ceeddeeefeeddddd00000007bddda64442212220.....',
+    '...........0aec98558acddeedcccccccccddcddeeeeddcddfc44444ca9dddb74442122310.....',
+    '...........0aecca669addeeeddcdcddededdccddddddccccdcccccccccdedb75332223210.....',
+    '...........0added67aadddeeeeeeeefeeddcccdddddcccddddeddddcbceddb8543223320......',
+    '............0edfe87aaddedeeeeeeeeeddcccccddddcbcccdeeedcbbcdddcb863323330.......',
+    '............0deefd8aadddeeeeeeeeeddddcccdddddcccccddeeedddddeddb964334440.......',
+    '............0addeeddaddeeeeeeeeeeeeedccccddddcbccddddededededdcb984645660.......',
+    '............04ddddedadeeeeeeeeeeeeeeeddcddeddcccdeeeeeededededdba85ddbb50.......',
+    '.............0cdcbacdeeeeeeeeeeeefeeddcdcdddccbcceeeeeeedededdcb96addcb30.......',
+    '.............09ddddcddeefffefefefefeeddcddeddcccdefefeeeeeeeeddbaaddcb90........',
+    '..............0cdeeeddeeefffefefffeeddcccdddccbcdeefefeeeeeeddcbadccbb40........',
+    '..............06deffedeefffffffffffeedccddeddcbcdefefffeeeeeedcbaaabca0.........',
+    '...............0beeedcdeefffffffffffdbbcddeedcaaceefefeeeeeeddcbbcbcb60.........',
+    '...............04deedceeffffffffffffcbcdeeffedc9befffefeeeeeedcbedcba0..........',
+    '................04cedcdeefeffffffgffcddeeffgffdbbfffffefeeeeddbcdecb30..........',
+    '.................028bcddeeffffffgggfeeeeffgggfeddffffffefeeddcbcddc60...........',
+    '..................005cddeeeffffgfgffeeeeefgffeeedeffefefeeddccbdcc90............',
+    '...................04cddeeffffffgffeeeeeefffeeeeeefffffeeeedcbbcc70.............',
+    '...................02cdddeefffffffeeeeefffffeededeefffeeeedcba4400..............',
+    '....................0cddedeefffffeeeeeefffgffeeeeeeefeeeeddbb930................',
+    '....................0bdeddeeefffeeeeeeeffgfgeeeeeeeeeeeeddcbb820................',
+    '....................0adeedeefffffefeeeefffggfeeeeeeeeeeddccbb620................',
+    '....................08cedddeefefefeeeeeeefefeeeeeeeeeeddccbca60.................',
+    '....................04cdeddeeefeffeeeeeefeeefeedeeeeeeedcbcba40.................',
+    '.....................0bddddeeeefeeeedddeeeeeeedddeeededdbbbb930.................',
+    '.....................08dedddeefeeedca9abccccdcddddeeeddccbcb70..................',
+    '.....................02cdddddeeeedbb66665666666accdeddccbcba30..0000000.........',
+    '......................08dddddeeeedcbb999abca966abbddedcbcbb61000111121100...0000',
+    '......................02bddddeeeddccccccbbababbbbcddddcbbb9301111111111100000111',
+    '.......................05cdcddeeeeeddddcdcccccccccdddccbba4010111011111111111111',
+    '........................0bcccddeeeeeddddddddcdcccdddccbba91000000101010101011101',
+    '........................0accddddeeeeeeedededdddddddccbbaa81000000010101010101010',
+    '.......................06abccddedeeeeeeededdddddddccbbaa981000000000000000000000',
+    '.......................089cccdddeeeeeeeeeeeeeeeddddcbbbaa71000000013200000000000',
+    '.....................00659bccddddeeeeeeeeeeeeeddddcbbaaa961000000015400000000000',
+    '....................046538bbccddedeeeeeeeeeeeddddccbbaaa962110000000000000001000',
+    '..................00664228bcbccddddeeeeeeeeeddddccbbaaa9861100000000000000000000',
+    '.................066311128bbccccddeeeefffeeeedddcbbabaa9862110100010111000100000',
+    '...............00732211128abccbccddeeeefefeedddcbbaaaaa9861111000000010000000000',
+    '..............059421111227bbcccbcdeeeefefeeeeddcbaabbaa9862111101000000010001000',
+    '.............0695111111226abbcccbcdedeeeeededdcbaaabaa99751111110000000000000000',
+    '..........0007862111111225abbccbbbcddddddddddcbaa9aabaa9742111111010001010101010',
+    '.......00012332111111112259bbcbbbbbcccccccccccba9aaaaa99741111111100000001010101',
+    '.....002332111211111111224aabbcbbbccdddcdccccbbaa9aaaaa8642111111111101010101010',
+    '.00002332210011101110112249aabbbbbbccdddcdcccbaa9aaaaa98631101010101000000000000',
+    '0111123222211111111111122399bbcbbbbcdddddcdccbb99aaaaa98631110111010101010001010',
+    '2210022111111111111111122379abbbbbbbcdddddccbba99aaaaa97621101010101000101000000',
+    '1110111111111111111111112379abbbbbbbccdddccccba9aabaa996621111101010100010101000',
+    '01010111111111011111111112699abbbbabbccdccccbba99aaa9986411100010000000101000000',
+    '1010111111111111111111112268aabbbbbbbccccccbbaa9aaaa9876311110101010001010100010',
+    '01010111111101011111111112379aabbbabbcbcccbbba99aaaa9866211100010100000100000001',
+    '10111111111110111111111122369abbbbbabbcbcbbbbaa9aaa98765211010101010101010101010',
+    '011111111111001111110101122679ababababbbbbaaaa9999997664110100010000000000000000',
+    '101111111110001111111111112468aababaaababaaaa99999987663111000101000001000101010',
+    '1111111101000111111111011213689aabaaaaaaaaaa999999886642110000000000000000000100',
+    '1111111111100111111111101121569aaaaaaaa9a9a9999998866641111010001000000000101010',
+    '11111101010001111111000111113689aaa999998999898888766521010000000000000000000000',
+    '11111111101011111111101011112579aaa998888888888887666421101010000000000000000010',
+    '11111111010001111101110101111368999988777777777876665311100000000000000000000000',
+    '21111111111011111111111111112167999887766666667766654210100010000000000000001000',
+    '11111111010101111101010101111136888876666666666666553101000000000000000000000000',
+    '11111111101011111010101011111126788766666666666655543010000000000000000000000000'],
+  f: [
+    '................................................................................',
+    '................................................................................',
+    '................................................................................',
+    '.....................................00.........................................',
+    '................................00000aa000000...................................',
+    '.............................0007554445689aaa000................................',
+    '...........................00644333322233577767a000.............................',
+    '..........................06323233222233336875458aa00...........................',
+    '........................0032222322221222123542233569a0..........................',
+    '.......................072221121211122111237a42343469a0.........................',
+    '......................06121112111101111122267722353358a00.......................',
+    '....................00412211212111111122212698212355368aa0......................',
+    '...................0521111111111111111111256664212356468aa0.....................',
+    '..................042111111111111111111125678875223455369aa0....................',
+    '.................0311111111111111111111227accdb95214464369aa0...................',
+    '................0511111111111111111111228cdeeeeca621455348aa0...................',
+    '...............0611111110111011101111118cdeffffeca611555258aa0..................',
+    '..............0721111111111000111111119cdeffffgfec9512552379a0..................',
+    '..............021101110111000111110129ceeffffgfffeb711342258aa0.................',
+    '.............041111111111110111111119ceeffffgggggfd9512442379a0.................',
+    '............071101110101110001010117bdefeffffgfgggfc711443168aa0................',
+    '............02111111101110101010112acdeeffffffggggfe8412432489a0................',
+    '...........071010101011111010101128bdeeffffffgfgggffa612332379aa0...............',
+    '...........03111111011111011111117aceeffffffgggggggfc721332268aa0...............',
+    '..........060101000101110001011119cdeeeffffffggggggfd8212323579a0...............',
+    '..........02101000101111101111113bddeeffffffgggggggfea312332569a0...............',
+    '.........061010000010111000111118cdeeffffffffgggggggfb511332458aa0..............',
+    '.........02010001010111110101112aceefeffffffgfggggggfc612232448aa0..............',
+    '.........0110000000001110001011146adeeefffffffffedccba521233446aa0..............',
+    '........0510100010001111101111213347bdeefffffdca9988aa3111334469a0..............',
+    '........02010000000011010101132364346adeefffeb99bbceed6111333559a0..............',
+    '........011010101001111011111112223467adefgffdccdcdddc8111334557a0..............',
+    '.......04101000100010101010101133222357bdfggfecb9aaa776211233557a0..............',
+    '.......040100010001110101111112971f2346adfggfca63333324111233566a0..............',
+    '.......031000000000100000101123d7002d459dgggeb57bd1f22210114255690..............',
+    '.......0301010000110101011112447b4489658dfggfbacdf002d21111334678a0.............',
+    '......06200000000100000001011548bccca779cffgfeccde446441111333578a0.............',
+    '......062010000010101000101279acdddca889dfgffedddddc9671111253579a0.............',
+    '......0610000001010000000118abbddedc9889cfffffeeffeeb984111144468a0.............',
+    '......061010101110101000112abbcddddb9789dfgfgggfffgfeb9521113446790.............',
+    '......050000000101000000125abccddddb888adffgfgggfffgfda72111144568a0............',
+    '.....0820010101011100000226abbccddda868befgggggggfggfeb83211125467a0............',
+    '.....0610000010111000001225aabbccdca768ceffgggggfgfgffc9721111345690............',
+    '.....03010101110100000112129bbcbccb86778cefggggfgggfgfdaa21111235680............',
+    '....061100010100000000121229abbbbba757668ceefffffgfgffdba8111113457a0...........',
+    '....031000101010001000111228bbbbba9756427acaefffffgggfeca6111112457a0...........',
+    '...0511100000000000000111216aaaaaa9855457bd9efeefffgffeca2011112356a0...........',
+    '...03131101010000010101121129aaaaab98668acfeggfeffgfgfeca110112224690...........',
+    '...01242000000000001001111129a9aabbaa9acddfggggfffffffeca10001122357a0..........',
+    '..031562001010000010001121229aaabbbbccdefeggggggffffffeca0101122335690..........',
+    '..022752000000000001011111128aaabbbbbcbceefgggggffffffdc9100012324545a0.........',
+    '.0623851101010000010101121118aaaaaa88788abdegggggfffffdc801011223355460.........',
+    '.0434851000000000000001111117aaa9854455689abcffgfffffedc6001112223453580........',
+    '.04458510000000000000011212179aaa7468aba999aaaceffgffedc301112212335326a0.......',
+    '.0455851000001000000000112127a9a99788aceeeffedccegffedcb11012211232463370.......',
+    '08556741000010001000101122227aa9a98778abddffffgfffgfecb81122111133226644a0......',
+    '0946673000000000000000011112599a988879aa9bceffffffffdca211111111232126346a00....',
+    '096755200000000000000010111128a998889accddefffgffffeda71111111112221245348aa0000',
+    '095654000000000000000000010114798889acceeffffgffffeeca51010111111221123346788999',
+    '076551100000000000000000101011279999bcdeffgggffffeedc810101111111221112234445566',
+    '032220000000000000000000000001127999acdeeffgfgfffedca200010111111111011111234423',
+    '422110100000000000000010001000115799abddefffgffffeda2000011111111121111111212121',
+    '3311000000000000000000010000001145788abcdefffffeed810000011111111211011212112211',
+    '42111000000000000000000010100011245688abcdeefeeda5100000111111111111132121212221',
+    '31010000000000000000000000010001023557789bcddc9632110000011111111211141211111113',
+    '31101000100000000000000010100010112345666677766541100000111111112111114422211122',
+    '21000104000000000000000001000001112334445567887642100000011111111100026322122211',
+    '1100004400101000000000001010100011244556779aa98651100000111111111010115221112122',
+    '110001710001000000000000000100010114567889aba97641000000010101110000011201122224',
+    '10000240001110110000000010100010112257889abbb98520000000001011111010101110111236',
+    '0000043000000111000000000100010001125789abbba96200000000000001111000000122111124',
+    '1000062010001021100010001110001011125799abbba71000000000000011212100100012332223',
+    '000006110000001110010001010000000112579aaaa9500000000000010001121100000001122223',
+    '20000111101000110010001111000000101257899861000000000010001000112100100011222222',
+    '41000001010100000000011111000000000125652100000000000100011100011100000001111112',
+    '91000010101110000000001110000000000000000000000000000410001100111100100011112111',
+    '04000000000100000000000000000000000000000000000000000300000100011100000101111111',
+    '07100000101110000000001000000000000000000000000000000300001110112100000011111111',
+    '.0100000000100000000000000000000000000000000000000000100001100011000000001111111',
+    '.0400000000010000000001010000000000000000000000000001100001110111000001011111111',
+    '.0510000000000000000000100000000000000000000000000041100000100010000000101110111',
+    '.0400000000000100000001010000000000000000000000000121100001000101000001010101011',
+    '.0210000000000010000000100000000000000000000000000312200000000000100000101010101',
+    '.0201000000000101000101010000000000000000000100010101100000010001010000010101011',
+    '.0100000000000000000000111000000000000000000000000003100000000000000000000010101',
+    '.0100000000000100000101111100000000000000010001000001000000000000010000010101011',
+    '.0010000000000000000010111000000000000000000000000011000000000000000000000000101',
+    '.0100000000000000000101011100000000000001010000010001000000000000000000010101010',
+    '.0300000000000000000000001000000000000000000000100010000000000000000000100000001',
+    '.0700000000000000000101010100000000000000010001000110000000000000000001110101010',
+    '..030000000000000000000001000000000000000000010000010000000000000000000100000001',
+    '..041000000000000000100011100000000000001010100000110000000000000010000000001010',
+    '..030000000000000000000001000000000000000100000000010000000000000000000000000001',
+    '..021010000000000000000010100000000000001110000000100010000000000010000000000010',
+    '..011100000000000000000001000000000000000000000000000100000000010000000000000000',
+    '..011010000000000000000000100000000000000000100000100011100000100010000010001010',
+    '.0710000000000000000000000000000000000000000000001000001100000000001000000000000',
+    '.0711010000000000000000000100000000000000000000001000000100000000011000000000010',
+    '.0510100000000000000000000000000000000000000000001000000000000000001000000000000',
+    '.0511110000000000000000000000000000000000000000010000000000000101011000000001010',
+    '.0410100000000000000000000000000000000000000000110000000000000000011000000000000',
+    '.0411010000000001010101000100000000000000000001110000010101000100011000000000010',
+    '.0311100000000000101010001000000000000000000000100000000010000000011000000000001',
+    '.0411000000000001010111011100000000000000000101010001010111000000011100000001010',
+    '.0410000000000010001010111000000000000000000011000000000010000000011000000000001',
+    '.0411000000000001010101010000000001000000000111000000000101000100011100000000010'],
+  fb: [
+    '................................................................................',
+    '................................................................................',
+    '................................................................................',
+    '.....................................00.........................................',
+    '................................00000aa000000...................................',
+    '.............................0007554445689aaa000................................',
+    '...........................00644333322233577767a000.............................',
+    '..........................06323233222233336875458aa00...........................',
+    '........................0032222322221222123542233569a0..........................',
+    '.......................072221121211122111237a42343469a0.........................',
+    '......................06121112111101111122267722353358a00.......................',
+    '....................00412211212111111122212698212355368aa0......................',
+    '...................0521111111111111111111256664212356468aa0.....................',
+    '..................042111111111111111111125678875223455369aa0....................',
+    '.................0311111111111111111111227accdb95214464369aa0...................',
+    '................0511111111111111111111228cdeeeeca621455348aa0...................',
+    '...............0611111110111011101111118cdeffffeca611555258aa0..................',
+    '..............0721111111111000111111119cdeffffgfec9512552379a0..................',
+    '..............021101110111000111110129ceeffffgfffeb711342258aa0.................',
+    '.............041111111111110111111119ceeffffgggggfd9512442379a0.................',
+    '............071101110101110001010117bdefeffffgfgggfc711443168aa0................',
+    '............02111111101110101010112acdeeffffffggggfe8412432489a0................',
+    '...........071010101011111010101128bdeeffffffgfgggffa612332379aa0...............',
+    '...........03111111011111011111117aceeffffffgggggggfc721332268aa0...............',
+    '..........060101000101110001011119cdeeeffffffggggggfd8212323579a0...............',
+    '..........02101000101111101111113bddeeffffffgggggggfea312332569a0...............',
+    '.........061010000010111000111118cdeeffffffffgggggggfb511332458aa0..............',
+    '.........02010001010111110101112aceefeffffffgfggggggfc612232448aa0..............',
+    '.........0110000000001110001011146adeeefffffffffedccba521233446aa0..............',
+    '........0510100010001111101111213347bdeefffffdca9988aa3111334469a0..............',
+    '........02010000000011010101132364346adeefffeb99bbceed6111333559a0..............',
+    '........011010101001111011111112223467adefgffdccdcdddc8111334557a0..............',
+    '.......04101000100010101010101144444457bdfggfecb9aaa776211233557a0..............',
+    '.......04010001000111010111111244444446adfggfca6dddddd4111233566a0..............',
+    '.......031000000000100000101123444444459dgggeb57dddddd210114255690..............',
+    '.......030101000011010101111244444444658dfggfbacdddddd21111334678a0.............',
+    '......06200000000100000001011548bccca779cffgfecc44444441111333578a0.............',
+    '......062010000010101000101279acdddca889dfgffedddddc9671111253579a0.............',
+    '......0610000001010000000118abbddedc9889cfffffeeffeeb984111144468a0.............',
+    '......061010101110101000112abbcddddb9789dfgfgggfffgfeb9521113446790.............',
+    '......050000000101000000125abccddddb888adffgfgggfffgfda72111144568a0............',
+    '.....0820010101011100000226abbccddda868befgggggggfggfeb83211125467a0............',
+    '.....0610000010111000001225aabbccdca768ceffgggggfgfgffc9721111345690............',
+    '.....03010101110100000112129bbcbccb86778cefggggfgggfgfdaa21111235680............',
+    '....061100010100000000121229abbbbba757668ceefffffgfgffdba8111113457a0...........',
+    '....031000101010001000111228bbbbba9756427acaefffffgggfeca6111112457a0...........',
+    '...0511100000000000000111216aaaaaa9855457bd9efeefffgffeca2011112356a0...........',
+    '...03131101010000010101121129aaaaab98668acfeggfeffgfgfeca110112224690...........',
+    '...01242000000000001001111129a9aabbaa9acddfggggfffffffeca10001122357a0..........',
+    '..031562001010000010001121229aaabbbbccdefeggggggffffffeca0101122335690..........',
+    '..022752000000000001011111128aaabbbbbcbceefgggggffffffdc9100012324545a0.........',
+    '.0623851101010000010101121118aaaaaa88788abdegggggfffffdc801011223355460.........',
+    '.0434851000000000000001111117aaa9854455689abcffgfffffedc6001112223453580........',
+    '.04458510000000000000011212179aaa7468aba999aaaceffgffedc301112212335326a0.......',
+    '.0455851000001000000000112127a9a99788aceeeffedccegffedcb11012211232463370.......',
+    '08556741000010001000101122227aa9a98778abddffffgfffgfecb81122111133226644a0......',
+    '0946673000000000000000011112599a988879aa9bceffffffffdca211111111232126346a00....',
+    '096755200000000000000010111128a998889accddefffgffffeda71111111112221245348aa0000',
+    '095654000000000000000000010114798889acceeffffgffffeeca51010111111221123346788999',
+    '076551100000000000000000101011279999bcdeffgggffffeedc810101111111221112234445566',
+    '032220000000000000000000000001127999acdeeffgfgfffedca200010111111111011111234423',
+    '422110100000000000000010001000115799abddefffgffffeda2000011111111121111111212121',
+    '3311000000000000000000010000001145788abcdefffffeed810000011111111211011212112211',
+    '42111000000000000000000010100011245688abcdeefeeda5100000111111111111132121212221',
+    '31010000000000000000000000010001023557789bcddc9632110000011111111211141211111113',
+    '31101000100000000000000010100010112345666677766541100000111111112111114422211122',
+    '21000104000000000000000001000001112334445567887642100000011111111100026322122211',
+    '1100004400101000000000001010100011244556779aa98651100000111111111010115221112122',
+    '110001710001000000000000000100010114567889aba97641000000010101110000011201122224',
+    '10000240001110110000000010100010112257889abbb98520000000001011111010101110111236',
+    '0000043000000111000000000100010001125789abbba96200000000000001111000000122111124',
+    '1000062010001021100010001110001011125799abbba71000000000000011212100100012332223',
+    '000006110000001110010001010000000112579aaaa9500000000000010001121100000001122223',
+    '20000111101000110010001111000000101257899861000000000010001000112100100011222222',
+    '41000001010100000000011111000000000125652100000000000100011100011100000001111112',
+    '91000010101110000000001110000000000000000000000000000410001100111100100011112111',
+    '04000000000100000000000000000000000000000000000000000300000100011100000101111111',
+    '07100000101110000000001000000000000000000000000000000300001110112100000011111111',
+    '.0100000000100000000000000000000000000000000000000000100001100011000000001111111',
+    '.0400000000010000000001010000000000000000000000000001100001110111000001011111111',
+    '.0510000000000000000000100000000000000000000000000041100000100010000000101110111',
+    '.0400000000000100000001010000000000000000000000000121100001000101000001010101011',
+    '.0210000000000010000000100000000000000000000000000312200000000000100000101010101',
+    '.0201000000000101000101010000000000000000000100010101100000010001010000010101011',
+    '.0100000000000000000000111000000000000000000000000003100000000000000000000010101',
+    '.0100000000000100000101111100000000000000010001000001000000000000010000010101011',
+    '.0010000000000000000010111000000000000000000000000011000000000000000000000000101',
+    '.0100000000000000000101011100000000000001010000010001000000000000000000010101010',
+    '.0300000000000000000000001000000000000000000000100010000000000000000000100000001',
+    '.0700000000000000000101010100000000000000010001000110000000000000000001110101010',
+    '..030000000000000000000001000000000000000000010000010000000000000000000100000001',
+    '..041000000000000000100011100000000000001010100000110000000000000010000000001010',
+    '..030000000000000000000001000000000000000100000000010000000000000000000000000001',
+    '..021010000000000000000010100000000000001110000000100010000000000010000000000010',
+    '..011100000000000000000001000000000000000000000000000100000000010000000000000000',
+    '..011010000000000000000000100000000000000000100000100011100000100010000010001010',
+    '.0710000000000000000000000000000000000000000000001000001100000000001000000000000',
+    '.0711010000000000000000000100000000000000000000001000000100000000011000000000010',
+    '.0510100000000000000000000000000000000000000000001000000000000000001000000000000',
+    '.0511110000000000000000000000000000000000000000010000000000000101011000000001010',
+    '.0410100000000000000000000000000000000000000000110000000000000000011000000000000',
+    '.0411010000000001010101000100000000000000000001110000010101000100011000000000010',
+    '.0311100000000000101010001000000000000000000000100000000010000000011000000000001',
+    '.0411000000000001010111011100000000000000000101010001010111000000011100000001010',
+    '.0410000000000010001010111000000000000000000011000000000010000000011000000000001',
+    '.0411000000000001010101010000000001000000000111000000000101000100011100000000010']
+};
+function portraitSpr(gd, blink) {
+  const key = 'pt' + gd + (blink ? 1 : 0);
+  let s = sprCache.get(key); if (s) return s;
+  const rows = PORTRAITS[gd + (blink ? 'b' : '')], h = rows.length, w = rows[0].length;
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d');
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const k = '0123456789abcdefg'.indexOf(rows[j][i]); if (k >= 0) { x.fillStyle = PORTRAIT_RAMP[k]; x.fillRect(i, j, 1, 1); } }
+  s = { c, wc: c, w, h }; sprCache.set(key, s); return s;
 }
-const portraitSpr = (gd, blink) => spr('pt' + gd + (blink ? 1 : 0), () => portraitRows(gd === 'f', blink));
 
 /* La zia */
 function ziaSpr(scream) {
@@ -312,6 +705,8 @@ const FOOD = {
 const FOODS = Object.keys(FOOD);
 const foodSpr = t => spr('f' + t, () => FOOD[t]);
 const SOCKS = ['.444......444.', '.333......333.', '.444......444.', '.333......333.', '.333......333.', '.3333.....3333', '.33333....33333', '..3333.....3333', '...222......222'];
+const HEART = ['.33.33.', '3443333', '3433333', '.33333.', '..333..', '...3...'];
+const HEART0 = ['.11.11.', '1001001', '1000001', '.10001.', '..101..', '...1...'];
 const HOUSE = [
   '..........3...........', '.........222......11..', '........22222.....11..', '.......2222222....11..', '......222222222...11..',
   '.....22222222222..11..', '....2222222222222.11..', '...222222222222222....', '..22222222222222222...', '.2222222222222222222..',
@@ -439,6 +834,10 @@ const sfx = {
   roll() { for (let i = 0; i < 8; i++) AU.tone(400 + i * 60, .04, { v: .045, delay: i * .06 }); },
   mark() { AU.tone(1000, .05, { v: .09 }); AU.tone(1500, .07, { v: .07, delay: .05 }); },
   nope() { AU.tone(140, .15, { v: .1 }); },
+  suspense() { [262, 277, 294, 311, 330, 349].forEach((f, i) => AU.tone(f, .22, { type: 'triangle', v: .08, delay: i * .25 })); AU.tone(55, 1.6, { type: 'sine', v: .2 }); },
+  thunder() { AU.noise(2.2, { v: .4, f: 220, to: 60, type: 'lowpass' }); AU.noise(.25, { v: .25, f: 900, type: 'lowpass' }); AU.tone(38, 1.8, { type: 'sine', v: .3 }); },
+  rain() { AU.noise(9, { v: .05, f: 2400, type: 'bandpass', q: .4 }); },
+  gulp() { AU.tone(160, .35, { type: 'triangle', v: .14, to: 70, vib: 10, vibF: 9 }); },
   rising() { [523, 587, 659, 698, 784, 880, 988, 1047].forEach((f, i) => AU.tone(f, .14, { v: .09, delay: i * .13 })); },
   tombola() { AU.stopAll(); AU.noise(1.3, { v: .2, f: 1200 }); for (let i = 0; i < 12; i++) AU.tone(i % 2 ? 880 : 1175, .1, { v: .1, delay: i * .09 }); AU.tone(110, 1.4, { type: 'sawtooth', v: .18, vib: 20, vibF: 12 }); },
   defeat() { [294, 277, 262, 247].forEach((f, i) => AU.tone(f, i === 3 ? .9 : .3, { v: .09, delay: i * .32, vib: i === 3 ? 8 : 0, vibF: 6 })); },
@@ -620,7 +1019,7 @@ SCENES.scelta = () => {
         // ritratto
         dither(q.x + 4, y0 + 4, 120, 160, 0, 1, 2); rf(q.x + 4, y0 + 164, 120, 4, on ? 3 : 2);
         const blink = !on && (this.t + i * 1.7) % 3.4 < 0.14;
-        draw(portraitSpr(q.g, blink), q.x + 64, y0 + 164, 5);
+        draw(portraitSpr(q.g, blink), q.x + 64, y0 + 164, 1.5);
         // figura di gioco, più semplice
         rf(q.x + 4, y0 + 168, 120, 136, 1); dither(q.x + 4, y0 + 268, 120, 36, 1, 0, 2);
         const hop = on && !RM ? -Math.round(Math.abs(Math.sin(this.t * 10)) * 10) : 0;
@@ -817,12 +1216,12 @@ function drawPlate(off = 0) { pixEllipse(PX, PY + 4 + off, 110, 34, 0); pixEllip
 SCENES.cenone = () => {
   const C = CONFIG.cenone, T = TX.cenone;
   return base({
-    foods: [], moved: 0, phase: 'intro', mountain: [], expr: 'normal', hint: null, sub: null, voiceUntil: 0,
+    foods: [], moved: 0, phase: 'intro', mountain: [], expr: 'normal', hint: null, sub: null, voiceUntil: 0, bloat: 0, nextDrop: 0, groan: 0,
     enter() {
       this.cap(T.l1, { y: 120, size: 14, dur: 1.5 });
-      this.at(0.7, () => this.drop(0)); this.at(1.0, () => this.drop(2));
+      this.at(0.7, () => this.drop(0)); this.at(0.9, () => this.drop(2)); this.at(1.1, () => this.drop(1));
       this.at(1.7, () => { this.voice = T.voice; this.voiceUntil = this.t + 2.2; sfx.voice(); live(T.voice); });
-      this.at(2.8, () => { this.hint = this.cap(T.hint, { y: 40, size: 10 }); this.sub = this.cap(T.sub, { y: 60, size: 7, col: 3, silent: true }); this.phase = 'play'; });
+      this.at(2.8, () => { this.hint = this.cap(T.hint, { y: 40, size: 10 }); this.sub = this.cap(T.sub, { y: 60, size: 7, col: 3, silent: true }); this.phase = 'play'; this.t0 = this.t; this.nextDrop = this.t + C.intervalloInizio; });
     },
     free() { const used = new Set(this.foods.filter(f => f.st !== 'fly').map(f => f.slot)); return SLOTS.map((_, i) => i).filter(i => !used.has(i)); },
     drop(slot) {
@@ -839,6 +1238,16 @@ SCENES.cenone = () => {
         else if (f.st === 'fly') { f.x += f.vx * dt; f.y += f.vy * dt; f.vy += 900 * dt; if (f.x < -80 || f.x > W + 80 || f.y > H + 80 || f.y < -200) f.gone = true; }
       }
       this.foods = this.foods.filter(f => !f.gone);
+      const onPlate = this.foods.filter(f => f.st !== 'fly').length;
+      if (this.phase === 'play') {
+        const pt = this.t - this.t0;
+        if (this.t >= this.nextDrop) { this.drop(); this.drops = (this.drops || 0) + 1; if (this.drops % C.doppia === 0) this.at(0.15, () => this.phase === 'play' && this.drop()); this.nextDrop = this.t + lerp(C.intervalloInizio, C.intervalloFine, clamp(pt / C.accelera, 0, 1)) * rnd(0.8, 1.2); }
+        this.bloat = Math.min(1, this.bloat + onPlate * C.gonfiore * dt); // ti senti gonfiare
+        const lv = Math.floor(this.bloat * 3); if (lv > this.groan) { this.groan = lv; sfx.gulp(); this.wob = this.t; }
+        if (this.moved >= C.minimoMosse && !this.foods.some(f => f.st === 'sit' || f.st === 'ret' || f.st === 'drag' || (f.st === 'drop' && f.y > f.hy - 40))) this.emptied();
+        else if (pt > C.maxDurata) this.payoff();
+      }
+      if (this.phase === 'mountain') this.bloat = Math.min(1, this.bloat + dt * 0.6);
       for (const m of this.mountain) { if (this.t < m.t0) continue; if (m.y < m.hy) { m.vy += 1600 * dt; m.y = Math.min(m.hy, m.y + m.vy * dt); if (m.y === m.hy && !m.landed) { m.landed = true; if (Math.random() < .3) sfx.plop(); } } }
       if (this.phase === 'play' && this.drag) { const h = this.drag.hist.filter(h => this.t - h.t < 0.12); this.drag.hist = h.length ? h : this.drag.hist.slice(-1); }
     },
@@ -870,11 +1279,15 @@ SCENES.cenone = () => {
     key(k) { if ((k === ' ' || k === 'Enter') && this.phase === 'play') { const f = this.foods.find(f => f.st === 'sit'); if (f) this.fling(f, (f.hx < PX ? -1 : 1) * 520, -420); } },
     fling(f, vx, vy) {
       f.st = 'fly'; f.vx = clamp(vx, -1200, 1200); f.vy = clamp(vy, -1200, 1200); sfx.swipe(); this.moved++;
-      if (this.moved >= C.actions) { this.payoff(); return; }
-      const n = C.respawn[Math.min(this.moved - 1, C.respawn.length - 1)];
-      for (let i = 0; i < n; i++) this.at(0.35 + i * 0.22, () => { if (this.phase === 'play') { this.drop(); } });
+      if (this.phase === 'play' && this.t + 0.25 > this.nextDrop) this.nextDrop = this.t + 0.25;
+    },
+    emptied() { // obiettivo raggiunto... per un istante
+      this.phase = 'empty'; this.kill(this.hint); this.kill(this.sub); this.expr = 'happy';
+      this.cap(T.empty, { y: 200, size: 16, dur: 1.3 }); sfx.success(); burst(PX, PY - 10, 18, [3, 4], 110);
+      this.at(1.4, () => this.payoff());
     },
     payoff() {
+      if (this.phase === 'mountain') return;
       this.phase = 'mountain'; this.kill(this.hint); this.kill(this.sub); this.expr = 'shock';
       this.at(0.25, () => { sfx.avalanche(); shake(5); });
       let i = 0;
@@ -888,16 +1301,24 @@ SCENES.cenone = () => {
     },
     draw() {
       g.drawImage(BG.room, 0, 0, W, H);
-      drawHero(160, 432, 5, { expr: this.expr });
+      const b = this.bloat, sx = 1 + b * 0.9, sy = 1 + b * 0.22, k = 5;
+      const wob = this.wob && this.t - this.wob < 0.3 && !RM ? Math.round(Math.sin(this.t * 50) * 2) : 0;
+      drawHero(160 + wob, 432, k, { expr: b > 0.6 && this.phase === 'play' ? 'sad' : this.expr, sx, sy });
+      if (b > 0.3) { // guance gonfie
+        const x0 = 160 + wob - 5 * k * sx, y0 = 432 - 16 * k * sy, cw = Math.round(k * sx * (0.6 + b));
+        rf(x0 + 2 * k * sx - cw * 0.5, y0 + 4 * k * sy, cw, 2 * k * sy, 4); rf(x0 + 8 * k * sx - cw * 0.5, y0 + 4 * k * sy, cw, 2 * k * sy, 4);
+        rf(x0 + 2 * k * sx - cw * 0.2, y0 + 5 * k * sy, k, k, 3); rf(x0 + 8 * k * sx, y0 + 5 * k * sy, k, k, 3);
+      }
       drawTable(); drawPlate();
       const items = this.foods.filter(f => f.st !== 'drag' && f.st !== 'fly').sort((a, b) => a.y - b.y);
       for (const f of items) draw(foodSpr(f.type), f.x, f.y, 3);
       for (const m of this.mountain) if (this.t >= m.t0) draw(foodSpr(m.type), m.x, m.y, 3);
       for (const f of this.foods) if (f.st === 'drag' || f.st === 'fly') draw(foodSpr(f.type), f.x, f.y, f.st === 'drag' ? 3.4 : 3);
-      if (this.phase === 'play' && !this.drag && this.moved === 0) {
+      if (this.phase === 'play' && !this.drag && this.moved === 0 && this.t - this.t0 < 6) {
         const f = this.foods.find(f => f.st === 'sit');
         if (f) { const k = (this.t * 1.2) % 1, x = f.x + k * 70 * (f.hx < PX ? -1 : 1); rf(x - 6, f.y - 50 - k * 30, 12, 12, 4); rf(x - 4, f.y - 48 - k * 30, 8, 8, 0); }
       }
+      if (this.phase === 'play') text(T.count + ': ' + this.foods.filter(f => f.st !== 'fly').length, 10, 80, { size: 7, align: 'left', col: 3 });
       if (this.voice && this.t < this.voiceUntil) bubble(this.voice, 120, 210, { size: 10, tail: 'up', tx: 40, pad: 7 });
     }
   });
@@ -907,7 +1328,7 @@ SCENES.cenone = () => {
 SCENES.domande = () => {
   const C = CONFIG.domande, T = TX.domande;
   return base({
-    phase: 'intro', hx: 160, tx: 160, hy: 610, inv: 0, hit: 0, hits: 0, bubbles: [], nextQ: 0, tableOff: 0, seatY: 432, shooter: -1, squash: 0, jump: 0, expr: 'normal', lastQ: '', first: true, raffica: false,
+    phase: 'intro', hx: 160, tx: 160, hy: 610, inv: 0, hit: 0, hp: C.cuori, lostT: -9, bubbles: [], nextQ: 0, tableOff: 0, seatY: 432, shooter: -1, squash: 0, jump: 0, expr: 'normal', lastQ: '', first: true, raffica: false,
     rels: [{ x: 66, vi: 1 }, { x: 160, vi: 3 }, { x: 254, vi: 0 }],
     enter() {
       this.cap(T.l1, { y: 240, size: 11, dur: 1.5, cps: 28 });
@@ -932,8 +1353,9 @@ SCENES.domande = () => {
         const bx = b.x + (b.final ? 0 : Math.sin(b.sway * 2) * 5);
         const hx0 = this.hx - 11, hx1 = this.hx + 11, hy0 = this.hy - 42, hy1 = this.hy - 4;
         if (!b.hitDone && bx - b.w / 2 < hx1 && bx + b.w / 2 > hx0 && b.y - b.h / 2 < hy1 && b.y + b.h / 2 > hy0 && this.inv <= 0) {
-          b.hitDone = true; b.gone = true; this.inv = 0.45; this.hit = 0.35; this.hits++; sfx.ouch(); shake(3); burst(this.hx, this.hy - 30, 12, [3, 4]);
-          if (b.final) { this.squash = 1.0; this.endFinal(); }
+          b.hitDone = true; b.gone = true; this.inv = 0.45; this.hit = 0.35; this.hp = Math.max(0, this.hp - 1); this.lostT = this.t; sfx.ouch(); shake(3); burst(this.hx, this.hy - 30, 12, [3, 4]); burst(12 + this.hp * 24 + 10, 17, 10, [3, 4], 60);
+          if (b.final) this.squash = 1.0;
+          if (b.final || this.hp <= 0) this.endFinal();
         }
         if (b.y - b.h / 2 > H + 4) { b.gone = true; if (!b.hitDone) sfx.dodge(); if (b.final) this.endFinal(); }
       }
@@ -958,7 +1380,9 @@ SCENES.domande = () => {
     },
     endFinal() {
       if (this.finalDone) return; this.finalDone = true; this.phase = 'done'; this.kill(this.hint);
-      this.at(0.6, () => { this.cap(T.win, { y: 250, size: 12, dur: 2.1 }); sfx.success(); });
+      const ko = this.hp <= 0;
+      if (ko) { for (const b of this.bubbles) burst(b.x, b.y, 6, [3, 4], 90); this.bubbles = []; this.expr = 'sad'; this.squash = 1.6; sfx.poof(); }
+      this.at(0.6, () => { if (ko) { this.cap(T.lose, { y: 250, size: 12, dur: 2.1 }); sfx.defeat(); } else { this.cap(T.win, { y: 250, size: 12, dur: 2.1 }); sfx.success(); } });
       this.at(2.8, () => { this.after = true; this.shooter = 1; this.shootT = this.t; sfx.voice(); live(T.after); });
       this.at(3.1, () => { this.jump = 0.5; this.expr = 'shock'; sfx.jolt(); });
       this.at(5.0, () => go('tombola'));
@@ -984,7 +1408,10 @@ SCENES.domande = () => {
         const gx = this.gapSide === 'left' ? C.spiraglio / 2 : W - C.spiraglio / 2; if (Math.floor(this.t * 5) % 2) { text('!', gx, 330, { size: 16, col: 4 }); for (let i = 0; i < 3; i++) rf(gx - 6 + i * 2, 380 + i * 4, 12 - i * 4, 4, 4); }
       }
       for (const b of this.bubbles) bubble(b.text, b.x + (b.final ? 0 : Math.sin(b.sway * 2) * 5), b.y, { size: b.size, maxW: b.maxW, pad: b.pad, minW: b.minW, tail: 'up', tx: b.x + 10, bg: b.final ? 3 : 4, fg: b.final ? 4 : 0, shade: b.final ? 2 : 3 });
-      if (this.phase === 'play' || this.phase === 'final') text(T.hits + ' ' + this.hits, 10, 12, { size: 8, align: 'left', col: 3 });
+      if (this.tableOff >= 220) for (let i = 0; i < C.cuori; i++) { // barra vita: cuoricini
+        const lost = i >= this.hp, jit = lost && i === this.hp && this.t - this.lostT < 0.4 ? Math.round(Math.sin(this.t * 60) * 2) : 0;
+        draw(spr(lost ? 'heart0' : 'heart', () => lost ? HEART0 : HEART), 12 + i * 24 + jit, 8, 3, { ax: 0, ay: 0 });
+      }
       if (this.after) bubble(T.after, 170, 176, { size: 9, tail: 'up', tx: 160, pad: 6 });
     }
   });
@@ -1015,7 +1442,6 @@ SCENES.tombola = () => {
       if (this.rolling > 0) this.rolling -= dt; else this.waitT += dt;
       this.bar += (this.barT - this.bar) * Math.min(1, dt * 6);
       for (const c of cells) c.sh = Math.max(0, c.sh - dt);
-      if (this.phase === 'almost' && Math.random() < .3) burst(rnd(40, 280), 482, 1, [3, 4], 40);
       if (this.phase === 'boss') this.zk = Math.min(9, this.zk + dt * 30);
       if (this.phase === 'after') this.zk += (4 - this.zk) * Math.min(1, dt * 6);
     },
@@ -1032,7 +1458,7 @@ SCENES.tombola = () => {
     key(k) { const i = '123456'.indexOf(k); if (i >= 0) this.down({ x: cells[i].x + 10, y: cells[i].y + 10 }); },
     almost() {
       this.phase = 'almost'; this.kill(this.hint); this.expr = 'happy';
-      this.cap(T.almost, { y: 34, size: 12, dur: 1.6 }); sfx.rising();
+      this.cap(T.almost, { y: 34, size: 12, dur: 1.6, cps: 14 }); sfx.suspense();
       this.at(1.7, () => {
         this.phase = 'boss'; this.scream = true; sfx.tombola(); shake(8); this.barT = 0; this.expr = 'shock';
         this.cap(T.scream, { y: 300, size: 22, dur: 2.2, silent: true });
@@ -1066,7 +1492,7 @@ SCENES.tombola = () => {
         if (c.marked) draw(spr('bean', () => BEAN), c.x + c.w / 2 + 18, c.y + c.h - 8, 4);
       }
       text(T.bar, 24, 478, { size: 7, align: 'left', col: 3 });
-      rf(100, 474, 196, 16, 0); rf(102, 476, Math.round(192 * this.bar / 100), 12, this.phase === 'almost' && Math.floor(this.t * 8) % 2 ? 4 : 3);
+      rf(100, 474, 196, 16, 0); rf(102, 476, Math.round(192 * this.bar / 100), 12, 3);
       for (let x = 102; x < 294; x += 16) rf(x, 476, 2, 12, 0);
       drawHero(160, 560, 3, { expr: this.expr });
       draw(ziaSpr(this.scream), this.zx + vib, zy, this.zk);
@@ -1116,7 +1542,7 @@ SCENES.regalo = () => {
       if (this.view === 'face') this.relPeek = Math.min(1, this.relPeek + dt * 3);
       if (this.phase === 'smile') {
         const el = this.t - this.smileT;
-        this.s = clamp(this.s - (C.decay + C.decayGrow * el) * dt, 0, 1);
+        this.s = clamp(this.s - (C.decay + C.decayGrow * el) * (0.4 + 0.8 * this.s) * dt, 0, 1);
         this.taps = this.taps.filter(x => this.t - x < 1); this.rate = this.taps.length;
         this.mode = this.s > 0.66 ? 'high' : this.s > 0.33 ? 'mid' : 'low';
         if (this.s >= 0.999) this.endSmile(true); else if (el >= C.durata) this.endSmile(false);
@@ -1151,7 +1577,7 @@ SCENES.regalo = () => {
     },
     down(p) {
       if (this.phase === 'ready' && p.y > 260) this.openGift();
-      else if (this.phase === 'smile') { this.s = clamp(this.s + C.tap, 0, 1); this.taps.push(this.t); this.bump = this.t; sfx.tap(clamp(this.rate / 8, 0, 1)); if (Math.random() < .5) burst(p.x, p.y, 3, [3, 4], 60); if (this.s >= 1) this.endSmile(true); }
+      else if (this.phase === 'smile') { this.s = clamp(this.s + C.tap * (1 - C.resistenza * this.s), 0, 1); this.taps.push(this.t); this.bump = this.t; sfx.tap(clamp(this.rate / 8, 0, 1)); if (Math.random() < .5) burst(p.x, p.y, 3, [3, 4], 60); if (this.s >= 1) this.endSmile(true); }
     },
     key(k) { if (k === ' ' || k === 'Enter') this.down({ x: 160, y: 400 }); },
     drawGift() {
@@ -1189,8 +1615,9 @@ SCENES.regalo = () => {
       if (this.nope) bubble(T.nope, 120, 420, { size: 16, tail: 'down', tx: 40, pad: 9, bg: 3, fg: 4 });
       if (this.phase === 'smile' || this.phase === 'mega') {
         text(T.bar, 40, 66, { size: 8, col: 4, align: 'left' }); text('100%', 282, 67, { size: 7, col: 3, align: 'right' });
-        rf(36, 82, 248, 26, 4); rf(38, 84, 244, 22, 0); rf(41, 87, Math.round(238 * this.s), 16, this.s < .33 ? 2 : this.s < .66 ? 3 : 4);
-        for (let x = 41; x < 279; x += 17) rf(x, 87, 2, 16, 0);
+        const bj = this.phase === 'smile' && this.s > 0.7 && !RM ? Math.round(rnd(-1, 1) * (this.s - 0.6) * 5) : 0; // la barra trema sotto sforzo
+        rf(36 + bj, 82, 248, 26, 4); rf(38 + bj, 84, 244, 22, 0); rf(41 + bj, 87, Math.round(238 * this.s), 16, this.s < .33 ? 2 : this.s < .66 ? 3 : 4);
+        for (let x = 41; x < 279; x += 17) rf(x + bj, 87, 2, 16, 0);
       }
     }
   });
@@ -1291,24 +1718,49 @@ SCENES.finale = () => {
       for (let i = 1; i <= 3; i++) this.at(d0 + (i - 1) * step, () => { this.dots = i; sfx.tick(i); });
       const q = d0 + C.pausaCapodanno + 0.5;
       this.at(q - 0.5, () => { this.dots = 0; });
-      this.at(q, () => { this.phase = 'last'; this.lastT = this.t; sfx.ominous(); live(T.last); });
+      this.at(q, () => { this.phase = 'last'; this.lastT = this.t; sfx.ominous(); sfx.rain(); live(T.last); });
+      C.lampi.forEach(l => this.at(q + l + 0.25, () => { sfx.thunder(); shake(3); }));
       this.at(q + C.attesaSaluti - 0.8, () => { this.fadeLast = this.t; });
       this.at(q + C.attesaSaluti, () => setScene('saluti'));
     },
-    update(dt) { if (this.phase === 'win' && Math.random() < (RM ? .05 : .2)) burst(rnd(60, 260), rnd(260, 420), 1, [2, 3], 30); },
+    rain: Array.from({ length: RM ? 30 : 90 }, () => ({ x: rnd(-40, W), y: rnd(0, H), v: rnd(380, 560), l: rnd(6, 14) })),
+    update(dt) {
+      if (this.phase === 'win' && Math.random() < (RM ? .05 : .2)) burst(rnd(60, 260), rnd(260, 420), 1, [2, 3], 30);
+      if (this.phase === 'last') for (const d of this.rain) { d.y += d.v * dt; d.x += d.v * 0.25 * dt; if (d.y > H) { d.y = -d.l; d.x = rnd(-60, W); } }
+    },
     draw() {
       rf(0, 0, W, H, 0);
+      const fade = this.fadeLast ? clamp(1 - (this.t - this.fadeLast) / 0.8, 0, 1) : 0;
       if (this.phase === 'win' || this.phase === 'out') {
         const hop = RM ? 0 : Math.round(Math.max(0, Math.sin(this.t * 7)) * 12);
         drawHero(160, 400 - hop, 4, { expr: 'happy' });
         rf(140, 402, 40, 4, 1);
       }
       for (let i = 0; i < this.dots; i++) { rf(126 + i * 26, 282, 12, 12, 4); rf(126 + i * 26, 292, 12, 2, 2); } // puntini di sospensione
-      if (this.phase === 'last') {
-        if (this.fadeLast) g.globalAlpha = clamp(1 - (this.t - this.fadeLast) / 0.8, 0, 1);
-        text(T.last, 160, 284, { size: 16, col: 4, maxW: 260, mid: true, ol: 1 });
+      if (this.phase === 'last') { // atmosfera lugubre: pioggia, lampi, parenti che si avvicinano nel buio
+        const lt = this.t - this.lastT;
+        let fl = 0; // intensità del lampo (sfarfallio a pochi fotogrammi)
+        if (!RM) for (const l of C.lampi) { const d = lt - l; if (d >= 0 && d < 0.42) fl = Math.max(fl, d < 0.06 ? 2 : d < 0.11 ? 0 : d < 0.19 ? 3 : d < 0.42 ? 1 : 0); }
+        const step = C.lampi.filter(l => lt >= l).length; // ogni lampo i parenti sono più vicini
+        if (fl) { rf(0, 0, W, H, fl === 3 ? 3 : fl); }
+        g.globalAlpha = this.fadeLast ? fade : 1;
+        // sagome dei parenti: visibili nel lampo, al buio restano solo gli occhi
+        const figs = [[54, 2], [112, 4], [160, 0], [208, 3], [266, 1]];
+        if (step > 0) figs.forEach(([x, v], i) => {
+          const k = 2 + step * 1.6, y = 410 + step * 40, fx = 160 + (x - 160) * (0.7 + step * 0.22);
+          if (fl) draw(relSpr(v, 'front', 0), fx, y, k, { white: fl === 2 });
+          else { const x0 = fx - 5.5 * k, y0 = y - 18 * k, on = Math.floor(this.t * 3 + i) % 7 ? 1 : 0; if (on) { rf(x0 + 2 * k, y0 + 6 * k, k, k, 3); rf(x0 + 7 * k, y0 + 6 * k, k, k, 3); } }
+        });
+        // pioggia
+        g.fillStyle = P[fl ? 0 : 1]; for (const d of this.rain) for (let j = 0; j < d.l; j += 2) g.fillRect(Math.round(d.x + j * 0.25), Math.round(d.y + j), 1, 2);
+        // la domanda emerge lentamente dal buio, tremando
+        const rv = clamp((lt - 1.4) / C.svelamento, 0, 1);
+        if (rv > 0) {
+          const jx = rv < 1 && !RM && Math.floor(this.t * 12) % 5 === 0 ? pick([-1, 1]) : 0;
+          text(T.last, 160 + jx, 284, { size: 16, col: fl === 2 ? 0 : 4, maxW: 260, mid: true, ol: fl ? 4 : 1 });
+          ditherCover(0, 230, W, 110, 1 - rv * rv, 2, fl ? (fl === 3 ? 3 : fl) : 0);
+        }
         g.globalAlpha = 1;
-        ditherCover(0, 200, W, 170, 1 - clamp((this.t - this.lastT) / 1.6, 0, 1), 2, 0);
       }
     },
     drawOver() { if (this.phase === 'out') ditherCover(0, 0, W, H, clamp((this.t - this.fadeT) / 0.55, 0, 1), 4, 0); }
@@ -1320,7 +1772,7 @@ SCENES.saluti = () => {
   const B = CONFIG.brand, T = TX.saluti, fl = [];
   for (let i = 0; i < (RM ? 40 : 110); i++) { const z = Math.random(); fl.push({ x: rnd(0, W), y: rnd(-H, H), r: 0.5 + z * 2.4, v: 8 + z * 26, a: 0.35 + z * 0.6, p: rnd(0, 6) }); }
   return base({
-    enter() { this.at(0.6, () => sfx.carol()); showOutro(true); live(T.l1 + ' ' + T.l2); },
+    enter() { AU.stopAll(); this.at(0.6, () => sfx.carol()); showOutro(true); live(T.l1 + ' ' + T.l2); },
     update(dt) { for (const f of fl) { f.y += f.v * dt * (RM ? 0.5 : 1); f.x += Math.sin(this.t * 0.6 + f.p) * f.r * 4 * dt; if (f.y > H + 4) { f.y = -4; f.x = rnd(0, W); } } },
     draw() {
       const k = clamp(this.t / 1.4, 0, 1);
