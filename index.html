@@ -72,7 +72,9 @@ const CONFIG = {
   fuga:    { speed: 52, pausaInizio: 1.7, pausaFine: 0.45, avvisoInizio: 0.8, avvisoFine: 0.42, sguardo: 1.3, grazia: 0.15, respinta: 52 }, // più ti avvicini alla porta, più spesso e più in fretta si girano
   finale:  { attesaVittoria: 2.0, pausaCapodanno: 2.4, attesaSaluti: 8.5, lampi: [0.7, 3.1, 5.6], svelamento: 3.6 }, // lampi = secondi dei fulmini; svelamento = durata della comparsa lenta della domanda // pausaCapodanno = durata dei puntini di sospensione
   musica: { volume: 0.6, eco: 0.3, // una traccia per schermata (null = silenzio); i brani sono in MUSIC_TRACKS
-    scene: { title: 'titolo', scelta: 'scelta', auguri: 'auguri', campanello: 'attesa', cenone: 'cenone', domande: 'domande', tombola: 'boss', carte: 'boss', regalo: 'regalo', fuga: 'fuga', finale: null, saluti: 'saluti' } },
+    scene: { title: 'titolo', scelta: 'scelta', auguri: 'auguri', campanello: 'attesa', cenone: 'cenone', fight: 'fight', domande: 'domande', tombola: 'boss', carte: 'boss', regalo: 'regalo', fuga: 'fuga', finale: null, saluti: 'saluti' } },
+  controlli: 'tocco', // 'tocco' (comandi toccati direttamente) oppure 'croce' (croce direzionale + A/B)
+  cena: 'fight', // 'fight' (combattimento JRPG contro il Cenone) oppure 'cenone' (svuota il piatto)
   sfidaZia: 'carte', // 'carte' (sette e mezzo) oppure 'tombola'
   sito: 'https://wideopencomunicazione.it',
   brand: { azzurro: '#6dbee5', azzurroScuro: '#51a7cc', bianco: '#ffffff', nero: '#000000', font: 'Figtree, system-ui, sans-serif' }, // schermata finale Wide Open (non pixel art)
@@ -91,7 +93,11 @@ const CONFIG = {
       fixed: 'HAI MESSO SU QUALCHE CHILO?', final: 'MA QUANDO TI SISTEMI?!', win: 'INTERROGATORIO SUPERATO.', after: 'COMUNQUE SEI DIMAGRIT{O|A}.' },
     tombola: { l1: 'BOSS FIGHT: LA ZIA.', l2: 'NON PERDE DAL 1987.', hint: 'SEGNA I NUMERI!', estratto: 'ESTRATTO', bar: 'CARTELLA',
       almost: 'STAI PER VINCERE...', none: 'NON CE L\'HAI', prev: 'USCITI', scream: 'TOMBOLAAAAAA!', lose: 'LA ZIA VINCE.', lose2: 'COME SEMPRE.', boss: 'ZIA  LV 99' },
-    carte: { l1: 'BOSS FIGHT: LA ZIA.', l2: 'NON PERDE DAL 1987.', hint: 'SETTE E MEZZO: CARTA O STAI?', carta: 'CARTA', sto: 'STO', tu: 'TU', zia: 'ZIA', almost: 'STAI PER VINCERE...', turn: 'TOCCA ALLA ZIA...', bust: 'SBALLATO!', again: 'ANCORA?!', stop: 'MEGLIO FERMARSI...', scream: 'SETTE E MEZZO!', lose: 'LA ZIA VINCE.', lose2: 'COME SEMPRE.' },
+    fight: { boss: 'CENONE DI NATALE', hero: 'TU', menu: ['ATTACCO', 'ABILITÀ', 'OGGETTI', 'FUGA'], skills: ['SCARPETTA', 'SLACCIA IL BOTTONE'], item: 'ALKA-SELTZER', back: 'INDIETRO',
+      intro: 'IL CENONE DI NATALE TI SBARRA LA STRADA!', ask: 'COSA FAI?', attack: 'ATTACCHI CON LA FORCHETTA!', scarpetta: 'SCARPETTA! IL PANE BRILLA...', bottone: 'TI SLACCI IL BOTTONE DEI PANTALONI...', difesa: 'DIFESA AUMENTATA!',
+      alka: 'BEVI UN ALKA-SELTZER.', fuga1: 'NON PUOI FUGGIRE.', fuga2: 'LA NONNA TI GUARDA.', resist: 'IL CENONE NON MOLLA!', blocked: 'IL BOTTONE ATTUTISCE IL COLPO!',
+      uses: 'IL CENONE USA...', enemy: ['ANTIPASTI!', 'PRIMI!', 'SECONDI!', 'DOLCI!'], final: 'RICHIAMINO DI ANTIPASTI!', defeat: 'SEI {STATO|STATA} SCONFITT{O|A}.', end: '«MA NON HAI MANGIATO NIENTE!»' },
+    carte: { l1: 'BOSS FIGHT: LA ZIA.', l2: 'NON PERDE DAL 1987.', hint: 'SETTE E MEZZO: CARTA O STAI?', carta: 'CARTA', sto: 'STO', tu: 'TU', zia: 'ZIA', almost: 'STAI PER VINCERE...', turn: 'TOCCA ALLA ZIA...', bust: 'SBALLATO!', again: 'ANCORA?!', ziaCarta: 'CARTA!', ziaPensa: ['MMH...', 'VEDIAMO...', 'UHM...'], stop: 'MEGLIO FERMARSI...', scream: 'SETTE E MEZZO!', lose: 'LA ZIA VINCE.', lose2: 'COME SEMPRE.' },
     regalo: { l1: 'È IL MOMENTO DEI REGALI!', open: 'APRI!', socks: 'UN PAIO DI CALZINI.', ask: 'TI PIACCIONO?', hint: 'MANTIENI IL SORRISO!', tap: 'TIENI LA BARRA OLTRE LA TACCA FINO ALLA FINE!', bar: 'SORRISO', end: 'MA CERTO CHE MI PIACCIONO!', nope: 'NON È VERO!' },
     fuga: { l1: 'È ORA DI ANDARE.', l2: 'MA NON FARTI NOTARE.', h1: 'TIENI PREMUTO PER AVANZARE.', h2: 'RILASCIA PER FERMARTI.',
       caught: ['MA GIÀ VAI VIA?', 'NON PRENDI UN AMARO?', 'ASPETTA, TI DO GLI AVANZI!', 'NON HAI SALUTATO TUTTI!'] },
@@ -889,6 +895,11 @@ const sfx = {
     setTimeout(() => { try { out.disconnect(); } catch (e) { } }, 4500);
   },
   ziaWin() { AU.stopAll(); if (THEME !== 'serena') { sfx.boom(); AU.noise(0.4, { v: .15, f: 900 }); } sfx.zia('laugh'); },
+  charge() { AU.tone(200, .5, { v: .1, to: 900, vib: 20, vibF: 14 }); },
+  bigHit() { AU.noise(.25, { v: .3, f: 1400 }); AU.tone(220, .35, { v: .22, to: 50 }); AU.tone(110, .4, { type: 'triangle', v: .25, to: 40, delay: .03 }); },
+  pop() { AU.tone(900, .05, { v: .12, to: 1800 }); AU.noise(.03, { v: .08, f: 3000 }); },
+  fizz() { AU.noise(1.1, { v: .07, f: 6000, to: 3000, type: 'highpass' }); for (let i = 0; i < 10; i++) AU.tone(rnd(1800, 3200), .03, { v: .03, delay: .2 + i * .08 }); },
+  heal() { [523, 659, 784, 1047].forEach((f, i) => AU.tone(f, .14, { type: 'triangle', v: .09, delay: i * .08 })); },
   card() { AU.noise(.06, { v: .12, f: 3200, to: 1200 }); AU.tone(900, .03, { v: .03 }); },
   rising() { [523, 587, 659, 698, 784, 880, 988, 1047].forEach((f, i) => AU.tone(f, .14, { v: .09, delay: i * .13 })); },
   tombola() { AU.stopAll(); AU.noise(1.3, { v: .2, f: 1200 }); for (let i = 0; i < 12; i++) AU.tone(i % 2 ? 880 : 1175, .1, { v: .1, delay: i * .09 }); AU.tone(110, 1.4, { type: 'sawtooth', v: .18, vib: 20, vibF: 12 }); },
@@ -957,6 +968,12 @@ const MUSIC_SERENA = { // versione serena: tonalità maggiori, timbri morbidi
   fuga: { bpm: 108, bar: 8, chords: 'C3 C3 F2 G2', voices: [{ ins: 'pluck', vol: .2, seq: 'C3:1 R:1 E3:1 R:1 G3:1 R:1 F#3:1 R:1 F3:1 R:1 E3:1 R:1 D3:1 R:1 G2:1 R:1 A2:1 R:1 C3:1 R:1 E3:1 R:1 D3:1 R:1 G2:1 R:1 B2:1 R:1 D3:1 R:1 G3:1 R:1' }, { ins: 'bell', vol: .04, seq: 'R:4 G5:1 R:1 F#5:1 R:1 G5:1 R:7 R:4 E5:1 R:1 D5:1 R:1 C5:1 R:7' }], drum: '..h...h.' },
   saluti: { bpm: 100, bar: 8, chords: 'C3 C3 C3 C3 F2 C3 G2 G2 C3 C3 C3 C3 F2 C3 G2 C3', voices: [{ ins: 'box', vol: .15, seq: J_MAJ.replace(/([A-G][#b]?)4(?=:)/g, '$15') }], bass: { ins: 'pad', vol: .06, pat: '0:8' }, bells: { every: 2, vol: .04 }, drum: 'j.......' }
 };
+MUSIC_HORROR.fight = { bpm: 176, bar: 6, chords: 'G2 F2 Eb2 D2 G2 F2 Eb2 D2 G2 F2 Eb2 D2 G2 F2 Eb2 D2', minor: true, // Carol of the Bells (Leontovyč 1916, pubblico dominio), arrangiamento originale da battaglia
+  voices: [{ ins: 'lead', vol: .07, seq: 'Bb4:2 A4:1 Bb4:1 G4:2 Bb4:2 A4:1 Bb4:1 G4:2 Bb4:2 A4:1 Bb4:1 G4:2 Bb4:2 A4:1 Bb4:1 G4:2 Bb4:2 A4:1 Bb4:1 G4:2 Bb4:2 A4:1 Bb4:1 G4:2 Bb4:2 A4:1 Bb4:1 G4:2 Bb4:2 A4:1 Bb4:1 G4:2 D5:2 C5:1 D5:1 Bb4:2 D5:2 C5:1 D5:1 Bb4:2 D5:2 C5:1 D5:1 Bb4:2 D5:2 C5:1 D5:1 Bb4:2 G5:1 G5:1 G5:1 F5:1 Eb5:1 D5:1 C5:1 C5:1 C5:1 D5:1 C5:1 Bb4:1 G5:1 G5:1 G5:1 F5:1 Eb5:1 D5:1 C5:1 C5:1 C5:1 D5:1 C5:1 Bb4:1' }, { ins: 'box', vol: .05, seq: 'Bb3:2 A3:1 Bb3:1 G3:2 Bb3:2 A3:1 Bb3:1 G3:2 Bb3:2 A3:1 Bb3:1 G3:2 Bb3:2 A3:1 Bb3:1 G3:2 Bb3:2 A3:1 Bb3:1 G3:2 Bb3:2 A3:1 Bb3:1 G3:2 Bb3:2 A3:1 Bb3:1 G3:2 Bb3:2 A3:1 Bb3:1 G3:2 Bb3:2 A3:1 Bb3:1 G3:2 Bb3:2 A3:1 Bb3:1 G3:2 Bb3:2 A3:1 Bb3:1 G3:2 Bb3:2 A3:1 Bb3:1 G3:2 Bb3:2 A3:1 Bb3:1 G3:2 Bb3:2 A3:1 Bb3:1 G3:2 Bb3:2 A3:1 Bb3:1 G3:2 Bb3:2 A3:1 Bb3:1 G3:2' }],
+  bass: { ins: 'bass', vol: .16, pat: '0:2 0:1 12:1 0:2' }, bells: { every: 4, vol: .04 }, drum: 'k.hsh.' };
+MUSIC_SERENA.fight = { bpm: 176, bar: 6, chords: 'G2 F2 Eb2 D2 G2 F2 Eb2 D2 G2 F2 Eb2 D2 G2 F2 Eb2 D2', minor: true,
+  voices: [{ ins: 'lead', vol: .06, seq: 'Bb4:2 A4:1 Bb4:1 G4:2 Bb4:2 A4:1 Bb4:1 G4:2 Bb4:2 A4:1 Bb4:1 G4:2 Bb4:2 A4:1 Bb4:1 G4:2 Bb4:2 A4:1 Bb4:1 G4:2 Bb4:2 A4:1 Bb4:1 G4:2 Bb4:2 A4:1 Bb4:1 G4:2 Bb4:2 A4:1 Bb4:1 G4:2 D5:2 C5:1 D5:1 Bb4:2 D5:2 C5:1 D5:1 Bb4:2 D5:2 C5:1 D5:1 Bb4:2 D5:2 C5:1 D5:1 Bb4:2 G5:1 G5:1 G5:1 F5:1 Eb5:1 D5:1 C5:1 C5:1 C5:1 D5:1 C5:1 Bb4:1 G5:1 G5:1 G5:1 F5:1 Eb5:1 D5:1 C5:1 C5:1 C5:1 D5:1 C5:1 Bb4:1' }, { ins: 'box', vol: .045, seq: 'Bb3:2 A3:1 Bb3:1 G3:2 Bb3:2 A3:1 Bb3:1 G3:2 Bb3:2 A3:1 Bb3:1 G3:2 Bb3:2 A3:1 Bb3:1 G3:2 Bb3:2 A3:1 Bb3:1 G3:2 Bb3:2 A3:1 Bb3:1 G3:2 Bb3:2 A3:1 Bb3:1 G3:2 Bb3:2 A3:1 Bb3:1 G3:2 Bb3:2 A3:1 Bb3:1 G3:2 Bb3:2 A3:1 Bb3:1 G3:2 Bb3:2 A3:1 Bb3:1 G3:2 Bb3:2 A3:1 Bb3:1 G3:2 Bb3:2 A3:1 Bb3:1 G3:2 Bb3:2 A3:1 Bb3:1 G3:2 Bb3:2 A3:1 Bb3:1 G3:2 Bb3:2 A3:1 Bb3:1 G3:2' }],
+  bass: { ins: 'bass', vol: .12, pat: '0:2 0:1 12:1 0:2' }, bells: { every: 2, vol: .05 }, drum: 'k.h.s.' };
 const MUSIC_TRACKS = new Proxy({}, { get: (_, k) => (THEME === 'serena' ? MUSIC_SERENA : MUSIC_HORROR)[k] });
 const NOTE_IDX = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
 function midiOf(n) { const m = /^([A-G])(#|b)?(-?\d)$/.exec(n); return m ? 12 * (+m[3] + 1) + NOTE_IDX[m[1]] + (m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0) : null; }
@@ -1135,7 +1152,7 @@ function base(o) {
   }, o);
 }
 let scene = null, sceneName = '';
-function setScene(name) { showOutro(false); parts.length = 0; floats.length = 0; sceneName = name; MU.set(CONFIG.musica.scene[name]); scene = SCENES[name](); scene.enter && scene.enter(); }
+function setScene(name) { const mb = document.getElementById('mute'); if (mb) mb.style.visibility = name === 'fight' ? 'hidden' : ''; showOutro(false); parts.length = 0; floats.length = 0; sceneName = name; MU.set(CONFIG.musica.scene[name]); scene = SCENES[name](); scene.enter && scene.enter(); }
 function wipe(cb, dur = CONFIG.transition) { fx.wipe = { t: 0, dur: RM ? Math.min(dur, .2) : dur, cb, done: false }; }
 function go(name, dur) { wipe(() => setScene(name), dur); }
 
@@ -1176,6 +1193,7 @@ function faceS(cx, cy, r, expr, look = 0) { // occhi e bocca in unità relative 
   else if (expr === 'hit') { for (const s of [-1, 1]) { lineS(cx + s * ex - er, ey - er, cx + s * ex + er, ey + er, INK, lw * .8); lineS(cx + s * ex - er, ey + er, cx + s * ex + er, ey - er, INK, lw * .8); } ell(cx, cy + r * 0.48, r * 0.16, r * 0.12, INK); }
   else if (expr === 'shock') { eyes(ey, er * 1.35); ell(cx, cy + r * 0.5, r * 0.15, r * 0.2, INK); }
   else if (expr === 'open') { eyes(); ell(cx + lx, cy + r * 0.5, r * 0.28, r * 0.2, INK); }
+  else if (expr === 'blink') { for (const sg of [-1, 1]) lineS(cx + sg * ex + lx - er * 1.3, ey, cx + sg * ex + lx + er * 1.3, ey, INK, lw * .8); arcS(cx + lx, cy + r * 0.28, r * 0.34, 0.15, 0.85, INK, lw); }
   else { eyes(); arcS(cx + lx, cy + r * 0.28, r * 0.34, 0.15, 0.85, INK, lw); }
 }
 function heroVec(expr, legs, gd) {
@@ -1253,6 +1271,91 @@ function houseVec(p) {
 function portraitVec(gd) {
   return { w: 80, h: 106, vec: () => { const im = PHOTO_IMG[gd]; g.save(); g.imageSmoothingEnabled = true; g.beginPath(); g.roundRect(0, 0, 80, 106, 6); g.clip(); g.fillStyle = P[3]; g.fillRect(0, 0, 80, 106); if (im.complete && im.naturalWidth) g.drawImage(im, 0, 0, 80, 106); g.restore(); } };
 }
+/* ===== Versione Blu: personaggi un po' meno stilizzati =====
+   Stesse forme piatte e stessi colori di prima, con qualche dettaglio in più: orecchie, naso, sopracciglia,
+   collo, mani, gambe separate con scarpe, capelli più definiti. Stesse misure: il resto del gioco non cambia. */
+function softDetails(cx, cy, r, expr, look = 0) { // naso e sopracciglia sopra la faccina di sempre
+  const lx = look * r * 0.12;
+  if (expr !== 'hit') arcS(cx + lx, cy + r * 0.12, r * 0.13, 0.15, 0.85, P[2], r * 0.1);
+  if (expr === 'normal' || expr === 'blink' || expr === 'open' || expr === 'happy') for (const sg of [-1, 1]) lineS(cx + sg * r * 0.5 + lx, cy - r * 0.34, cx + sg * r * 0.24 + lx, cy - r * 0.38, INK, r * 0.08);
+  if (expr === 'shock') for (const sg of [-1, 1]) arcS(cx + sg * r * 0.38 + lx, cy - r * 0.2, r * 0.22, 1.2, 1.8, INK, r * 0.08);
+}
+heroVec = function (expr, legs, gd) {
+  return vec('s2h' + expr + legs + gd, 10, 16, () => {
+    const fem = gd === 'f', hair = P[0], coat = fem ? P[2] : P[1], la = legs === 'a' ? -0.7 : legs === 'b' ? 0.7 : 0, back = expr === 'back';
+    // gambe separate e scarpe con la punta
+    rrect(3.2 + la, 12, 1.5, 3.3, .6, P[0]); rrect(5.3 - la, 12, 1.5, 3.3, .6, P[0]);
+    ell(3.75 + la, 15.45, 1.3, .55, INK); ell(6.25 - la, 15.45, 1.3, .55, INK);
+    circ(3.4 + la, 15.25, .22, P[2]); circ(5.9 - la, 15.25, .22, P[2]);
+    // capelli lunghi dietro (lei)
+    if (fem) { rrect(1.5, 2.2, 7, 8.6, 3.1, hair); rrect(1.4, 7.5, 1.6, 3.6, .8, hair); rrect(7, 7.5, 1.6, 3.6, .8, hair); }
+    // cappotto: spalle tonde, orlo, bottoni
+    if (fem) poly([[2.9, 7.4], [7.1, 7.4], [8.7, 13], [1.3, 13]], coat); else rrect(2.1, 7.3, 5.8, 5.6, 1.8, coat);
+    if (!back) { lineS(5, 9, 5, 12.6, P[0], .22); circ(5.55, 10, .22, P[4]); circ(5.55, 11.4, .22, P[4]); }
+    // braccia con le mani
+    rrect(1.05, 7.9, 1.35, 4, .65, coat); rrect(7.6, 7.9, 1.35, 4, .65, coat);
+    circ(1.75, 12.1, .72, P[4]); circ(8.25, 12.1, .72, P[4]); circ(1.2, 11.9, .3, P[4]); circ(8.8, 11.9, .3, P[4]);
+    // collo e sciarpa con la frangia
+    rrect(4.2, 6.4, 1.6, 1.2, .4, P[4]);
+    rrect(2.8, 7, 4.4, 1.25, .6, P[4]); rrect(5.6, 7.6, 1.1, 2.6, .5, P[4]); for (const x of [5.75, 6.25]) lineS(x, 10.1, x, 10.6, P[4], .25);
+    // orecchie
+    if (!back) for (const sg of [-1, 1]) { circ(5 + sg * 3.05, 4.6, .75, P[4]); circ(5 + sg * 3.05, 4.6, .32, P[3]); }
+    // testa leggermente ovale
+    ell(5, 4.3, 3.05, 3.3, P[4]);
+    if (back) { ell(5, 4.2, 3.15, 3.4, hair); if (fem) rrect(1.4, 3.4, 7.2, 7, 3, hair); return; }
+    // capelli: calotta con frangia sagomata
+    g.fillStyle = hair; g.beginPath();
+    if (fem) { g.moveTo(1.9, 5.4); g.quadraticCurveTo(1.6, 0.8, 5, 0.9); g.quadraticCurveTo(8.4, 0.8, 8.1, 5.4); g.quadraticCurveTo(7.4, 2.9, 5.6, 2.6); g.quadraticCurveTo(4.6, 3.6, 2.9, 3.4); g.quadraticCurveTo(2.2, 4, 1.9, 5.4); }
+    else { g.moveTo(1.95, 4.2); g.quadraticCurveTo(1.8, 1, 5, 1); g.quadraticCurveTo(8.2, 1, 8.05, 4.2); g.quadraticCurveTo(7.2, 2.7, 6, 2.9); g.quadraticCurveTo(5.4, 2.2, 4.3, 2.9); g.quadraticCurveTo(3.4, 2.4, 2.6, 3.1); g.quadraticCurveTo(2.1, 3.5, 1.95, 4.2); }
+    g.fill();
+    if (!fem) { circ(3.6, 1.2, .9, hair); circ(5.6, .85, 1, hair); circ(7, 1.5, .8, hair); }
+    else ell(3.4, 2, 2.2, 1, hair);
+    faceS(5, 4.7, 3, expr); softDetails(5, 4.7, 3, expr);
+  });
+};
+relVec = function (vi, mode, frame) {
+  return vec('s2r' + vi + mode + frame, 11, 18, () => {
+    const v = VARS[vi], sw = [P[2], P[3], P[1], P[2], P[3], P[1]][vi], hair = [P[0], P[1], P[0], P[3], P[0], P[1]][vi], lo = frame ? 0.5 : 0, back = mode === 'back';
+    rrect(2.7 + lo, 15, 1.6, 2.4, .7, P[0]); rrect(6.7 - lo, 15, 1.6, 2.4, .7, P[0]);
+    ell(3.4 + lo, 17.45, 1.2, .5, INK); ell(7.6 - lo, 17.45, 1.2, .5, INK);
+    rrect(1.1, 10.2, 8.8, 6, 2.4, sw);
+    if (!back) { for (let i = 0; i < 4; i++) circ(2.6 + i * 1.95, 14.6, .3, P[4]); rrect(4.3, 9.9, 2.4, 1.1, .5, P[4]); }
+    rrect(0.2, 11, 1.6, 4.2, .8, sw); rrect(9.2, 11, 1.6, 4.2, .8, sw);
+    circ(1, 15.4, .8, P[4]); circ(10, 15.4, .8, P[4]);
+    rrect(4.7, 9.2, 1.6, 1.4, .4, P[4]);
+    if (!back) for (const sg of [-1, 1]) { circ(5.5 + sg * 3.85, 6.7, .8, P[4]); circ(5.5 + sg * 3.85, 6.7, .34, P[3]); }
+    ell(5.5, 6.2, 3.8, 4, P[4]);
+    if (back) ell(5.5, 6.1, 3.95, 4.1, hair);
+    else {
+      if (!v.hat) {
+        g.fillStyle = hair; g.beginPath(); g.moveTo(1.7, 6.2); g.quadraticCurveTo(1.5, 1.8, 5.5, 1.8); g.quadraticCurveTo(9.5, 1.8, 9.3, 6.2); g.quadraticCurveTo(8.4, 4.2, 6.6, 4.3); g.quadraticCurveTo(5.4, 3.6, 4.2, 4.4); g.quadraticCurveTo(2.5, 4.3, 1.7, 6.2); g.fill();
+        circ(2.1, 5.6, 1.05, hair); circ(8.9, 5.6, 1.05, hair);
+      }
+      const ex = mode === 'open' ? 'open' : 'normal', look = mode === 'side' ? 1.6 : 0;
+      faceS(5.5, 6.6, 3.5, ex, look); softDetails(5.5, 6.6, 3.5, ex, look);
+    }
+    if (v.hat) { poly([[1.6, 3.6], [9.4, 3.6], [9.2, 0.6]], P[1]); rrect(1.2, 2.8, 8.6, 1.6, .8, P[4]); circ(9.2, 0.7, .95, P[4]); }
+  });
+};
+ziaVec = function (scream) {
+  return vec('s2zia' + scream, 19, 21, () => {
+    for (const [x, y, r] of [[4, 7, 4], [15, 7, 4], [6, 3.4, 3.6], [13, 3.4, 3.6], [9.5, 2.4, 3.8], [3.2, 11, 3], [15.8, 11, 3]]) circ(x, y, r, P[1]);
+    for (const [x, y] of [[4, 6], [15, 6], [6.5, 2.6], [12.5, 2.6], [3.4, 10.4], [15.6, 10.4]]) arcS(x, y, 1.1, 1.1, 1.9, P[2], .35);
+    rrect(1.4, 14.6, 16.2, 6.4, 3.2, P[2]);
+    poly([[7.4, 14.6], [9.5, 17.6], [11.6, 14.6]], P[3]); lineS(9.5, 17.6, 9.5, 21, P[1], .3);
+    for (let i = 0; i < 9; i++) circ(5.5 + i, 15.4 + Math.sin(i / 8 * Math.PI) * 1.1, .45, P[4]);
+    for (const x of [3.8, 15.2]) { circ(x, 9.4, .9, P[4]); circ(x, 10.9, .38, P[4]); }
+    circ(9.5, 8.6, 5.6, P[4]);
+    circ(5.2, 11.3, .9, P[3]); circ(13.8, 11.3, .9, P[3]);
+    g.strokeStyle = INK; g.lineWidth = .35; for (const x of [7.3, 11.7]) { g.beginPath(); g.arc(x, 8, 1.6, 0, 7); g.stroke(); } lineS(8.9, 8, 10.1, 8, INK, .35);
+    circ(7.3, 8.1, .45, INK); circ(11.7, 8.1, .45, INK);
+    for (const x of [7.3, 11.7]) lineS(x - 1.2, 5.7, x + 1.1, 5.6, INK, .3);
+    arcS(9.5, 9.6, .55, 0.15, 0.85, P[2], .3);
+    if (scream) { ell(9.5, 12.2, 3, 2.3, INK); rrect(7, 10.3, 5, .9, .4, P[4]); }
+    else arcS(9.5, 10.4, 2.4, .18, .82, INK, .5);
+  });
+};
+
 /* dispatcher: stessa API, due stili */
 const ORIG = { draw, text, bubble, bubbleSize, dither, ditherCover, pixEllipse, drawSnow, drawFace, drawStreet, drawTable, drawPlate, buildBG, heroSpr, relSpr, ziaSpr, houseSpr, portraitSpr, spr };
 const SER = () => THEME === 'serena';
@@ -1589,7 +1692,7 @@ SCENES.campanello = () => {
       this.at(1.9, () => { this.phase = 'opening'; sfx.door(); shake(5); });
       this.at(2.2, () => { this.ecco = true; sfx.ecco(); live(T.eccoti); });
       this.at(3.6, () => { this.phase = 'suck'; sfx.slurp(); });
-      this.at(4.15, () => go('cenone', 0.3));
+      this.at(4.15, () => go(CONFIG.cena, 0.3));
     },
     down(p) { if (this.phase !== 'ready') return; if (Math.hypot(p.x - BX, p.y - BY) < 80 || (p.x > 220 && p.y > 200 && p.y < 420)) this.ring(); else { sfx.nope(); this.wob = this.t; } },
     key(k) { if ((k === ' ' || k === 'Enter') && this.phase === 'ready') this.ring(); },
@@ -1747,6 +1850,296 @@ SCENES.cenone = () => {
       }
       if (this.phase === 'play') text(T.count + ': ' + this.foods.filter(f => f.st !== 'fly').length, 10, 80, { size: 7, align: 'left', col: THEME === 'serena' ? 4 : 3 });
       if (this.voice && this.t < this.voiceUntil) bubble(this.voice, 120, 210, { size: 10, tail: 'up', tx: 40, pad: 7 });
+    }
+  });
+};
+
+/* --- Scena 3: FIGHT — IL CENONE DI NATALE ---
+   Combattimento a turni in stile JRPG: il Cenone (una montagna di portate, senza volto) a sinistra,
+   il protagonista a destra. Comandi a tocco diretto oppure con croce direzionale + A/B (CONFIG.controlli). */
+const HERO_SIDE = ['...2222...', '..222222..', '.2222444..', '.2224044..', '.22244444.', '..224400..', '...4444...', '..3333....', '.33343....', '.33333344.', '.3333.....', '..333.....', '..111.....'];
+function heroSideRows(legs) {
+  const r = HERO_SIDE.slice();
+  if (GENDER === 'f') { for (let j = 2; j <= 8; j++) { const x = r[j].split(''); x[0] = '2'; x[1] = '2'; r[j] = x.join(''); } r[0] = '...2222.4.'; r[11] = '.33333....'; r[12] = '.333333...'; }
+  return r.concat(legs === 'a' ? ['.1....1...', '1......1..', '00.....00.'] : legs === 'b' ? ['...11.....', '...11.....', '..0000....'] : ['..1..1....', '..1..1....', '.00..00...']);
+}
+/* Protagonisti 16x16 (stile console portatile): pose down/up/left, 0 = fermo, 1-2 = passi. Verso destra = left specchiato. */
+const HERO16 = {"m":{"down0":["....00000000....","...0222222220...","..022322222220..","..022222222220..","..022444444220..","..024044440420..","..024044440420..","..002444444200..","...0244114420...","....00444400....","...0311111130...","..033313333330..","..043313333340..","..002333333200..","....01100110....","....00000000...."],"down1":["....00000000....","...0222222220...","..022322222220..","..022222222220..","..022444444220..","..024044440420..","..024044440420..","..002444444200..","...0244114420...","....00444400....","...0311111130...","..033313333330..","..043313333340..","..002333333200..","...0110..0110...","...0000..0000..."],"down2":["....00000000....","...0222222220...","..022322222220..","..022222222220..","..022444444220..","..024044440420..","..024044440420..","..002444444200..","...0244114420...","....00444400....","...0311111130...","..033313333330..","..043313333340..","..002333333200..","....0110.0110...","....0000.0000..."],"up0":["....00000000....","...0222222220...","..022322222220..","..022222222220..","..022222222220..","..022222222220..","..022222222220..","..002222222200..","...0222222220...","....00222200....","...0311111130...","..033333333330..","..043333333340..","..002333333200..","....01100110....","....00000000...."],"up1":["....00000000....","...0222222220...","..022322222220..","..022222222220..","..022222222220..","..022222222220..","..022222222220..","..002222222200..","...0222222220...","....00222200....","...0311111130...","..033333333330..","..043333333340..","..002333333200..","...0110..0110...","...0000..0000..."],"up2":["....00000000....","...0222222220...","..022322222220..","..022222222220..","..022222222220..","..022222222220..","..022222222220..","..002222222200..","...0222222220...","....00222200....","...0311111130...","..033333333330..","..043333333340..","..002333333200..","....0110.0110...","....0000.0000..."],"left0":["....0000000.....","..00222222200...",".0222222232220..",".0222222222320..",".0222222222220..","02222222222220..","02442442222220..","04444444224220..","04440444444220..","04440444442220..",".044444442220...","..00444400000...","..0311111130....",".04333333340....","..0233333320....","...0220.0220...."],"left1":["....0000000.....","..00222222200...",".0222222232220..",".0222222222320..",".0222222222220..","02222222222220..","02442442222220..","04444444224220..","04440444444220..","04440444442220..",".044444442220...","..00444400000...","..0311111130....",".04333333340....","..0233333320....","..0220...0220..."],"left2":["....0000000.....","..00222222200...",".0222222232220..",".0222222222320..",".0222222222220..","02222222222220..","02442442222220..","04444444224220..","04440444444220..","04440444442220..",".044444442220...","..00444400000...","..0311111130....",".04333333340....","..0233333320....","....0220220....."]},"f":{"down0":["....000000044...","...02222222240..","..022322222220..","..022222222220..","..022444444220..",".02240444404220.",".02240444404220.",".02024444442020.",".02024411442020.",".02.00444400.20.",".02031111113020.",".02333133333320.","..043313333340..","..033333333330..","....01100110....","....00000000...."],"down1":["....000000044...","...02222222240..","..022322222220..","..022222222220..","..022444444220..",".02240444404220.",".02240444404220.",".02024444442020.",".02024411442020.",".02.00444400.20.",".02031111113020.",".02333133333320.","..043313333340..","..033333333330..","...0110..0110...","...0000..0000..."],"down2":["....000000044...","...02222222240..","..022322222220..","..022222222220..","..022444444220..",".02240444404220.",".02240444404220.",".02024444442020.",".02024411442020.",".02.00444400.20.",".02031111113020.",".02333133333320.","..043313333340..","..033333333330..","....0110.0110...","....0000.0000..."],"up0":["....000000044...","...02222222240..","..022322222220..","..022222222220..","..022222222220..",".02222222222220.",".02222222222220.",".02022222222020.",".02022222222020.",".02.22222222.20.",".02022222222020.",".02333333333320.","..043333333340..","..033333333330..","....01100110....","....00000000...."],"up1":["....000000044...","...02222222240..","..022322222220..","..022222222220..","..022222222220..",".02222222222220.",".02222222222220.",".02022222222020.",".02022222222020.",".02.22222222.20.",".02022222222020.",".02333333333320.","..043333333340..","..033333333330..","...0110..0110...","...0000..0000..."],"up2":["....000000044...","...02222222240..","..022322222220..","..022222222220..","..022222222220..",".02222222222220.",".02222222222220.",".02022222222020.",".02022222222020.",".02.22222222.20.",".02022222222020.",".02333333333320.","..043333333340..","..033333333330..","....0110.0110...","....0000.0000..."],"left0":["....0000000.....","..00222222200...",".0222222232220..",".0222222222320..",".0222222222220..","02222222222220..","02442442222220..","04444444224220..","04440444444220..","04440444442220..",".04444444222220.","..0044440022220.","..031111132220..",".04333333320....",".033333333330...","...02.0..20....."],"left1":["....0000000.....","..00222222200...",".0222222232220..",".0222222222320..",".0222222222220..","02222222222220..","02442442222220..","04444444224220..","04440444444220..","04440444442220..",".04444444222220.","..0044440022220.","..031111132220..",".04333333320....",".033333333330...","..02......20...."],"left2":["....0000000.....","..00222222200...",".0222222232220..",".0222222222320..",".0222222222220..","02222222222220..","02442442222220..","04444444224220..","04440444444220..","04440444442220..",".04444444222220.","..0044440022220.","..031111132220..",".04333333320....",".033333333330...","....02..02......"]}};
+/* Il Cenone, versione Rossa: 72x64 pixel dipinti con i 17 rossi dei ritratti (luce dall'alto a sinistra) */
+function feastIdx() {
+  const FW = 72, FH = 64, a = Array.from({ length: FH }, () => Array(FW).fill(-1));
+  const B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  const put = (x, y, v) => { if (x >= 0 && x < FW && y >= 0 && y < FH) a[y][x] = clamp(Math.round(v), 0, 16); };
+  const dith = (x, y, v) => v + ((B[(x & 3) + (y & 3) * 4] + .5) / 16 - .5) * .9;
+  const L = [-.5, -.62, .6], ln = Math.hypot(...L), Lx = L[0] / ln, Ly = L[1] / ln, Lz = L[2] / ln;
+  const sphere = (cx, cy, rx, ry, lo, hi, cond) => { for (let y = Math.floor(cy - ry); y <= cy + ry; y++) for (let x = Math.floor(cx - rx); x <= cx + rx; x++) { const nx = (x + .5 - cx) / rx, ny = (y + .5 - cy) / ry, d = nx * nx + ny * ny; if (d > 1 || (cond && !cond(x, y))) continue; const nz = Math.sqrt(1 - d), sh = Math.max(0, nx * Lx + ny * Ly + nz * Lz); put(x, y, dith(x, y, lo + (hi - lo) * sh)); } };
+  const box = (x0, y0, w, h, fn) => { for (let y = y0; y < y0 + h; y++) for (let x = x0; x < x0 + w; x++) put(x, y, dith(x, y, fn(x - x0, y - y0))); };
+  // pentola sul fondo a destra
+  box(48, 28, 22, 24, (x) => 1.5 + 4.5 * Math.sin(Math.PI * Math.min(1, (x + 2) / 26)) * (x < 9 ? 1.2 : .8));
+  box(47, 26, 24, 3, x => 9 + (x < 8 ? 3 : 0)); box(70, 33, 2, 3, () => 4); box(46, 33, 2, 3, () => 6);
+  sphere(59, 25, 9, 2.5, 6, 11); for (let i = 0; i < 4; i++) { put(54 + i * 3, 20 - i % 2, 14); put(55 + i * 3, 17 - i % 2, 12); } // sugo e vapore
+  // teglia di lasagne a sinistra
+  const lay = [14, 7, 13, 6, 12, 5];
+  box(2, 34, 30, 19, (x, y) => y < 5 ? 11 + (y < 2 ? 3 : 0) + ((x * 7 + y * 3) % 9 === 0 ? -5 : 0) : lay[Math.floor((y - 5) / 2.4) % 6] + (x < 4 ? 1.5 : x > 26 ? -2 : 0));
+  // ciotola di pasta al centro
+  sphere(36, 31, 15, 7, 9, 15, (x, y) => y >= 30); box(21, 29, 30, 2, x => 14 - (x > 22 ? 3 : 0));
+  sphere(36, 25, 11, 6.5, 10, 16, (x, y) => y < 30);
+  for (let i = 0; i < 16; i++) { const x = 28 + (i * 5) % 17, y = 21 + (i * 3) % 8; put(x, y, 8); put(x + 1, y, 9); } // fili di spaghetti
+  sphere(38, 21, 4.5, 2.6, 4, 9);
+  // panettone in cima
+  sphere(38, 10, 8.5, 8, 5, 13, (x, y) => y < 12); box(30, 11, 17, 6, x => (x % 4 === 0 ? 11 : 15) - (x > 13 ? 2 : 0));
+  for (const [x, y] of [[34, 6], [39, 4], [42, 8], [36, 9], [41, 10]]) put(x, y, 2);
+  box(45, 0, 1, 8, () => 16); box(44, 0, 3, 1, () => 15);
+  // arrosto davanti, con lo spago e l'osso
+  sphere(33, 47, 16, 9.5, 3, 12); for (const x of [24, 31, 38]) for (let y = 39; y < 56; y++) { const nx = (x + .5 - 33) / 16, ny = (y + .5 - 47) / 9.5; if (nx * nx + ny * ny < .95) put(x, y, 14); }
+  box(48, 42, 8, 3, x => 15 - x * .3); sphere(56, 42, 2, 2, 12, 16); sphere(56, 45, 2, 2, 12, 16);
+  box(20, 30, 1, 12, () => 16); for (let i = 0; i < 3; i++) box(18 + i * 2, 26, 1, 4, () => 15); box(18, 29, 5, 1, () => 15); // forchetta infilzata
+  // patate e piattini
+  for (const [x, y] of [[10, 56], [17, 58], [55, 57], [62, 55], [67, 58]]) sphere(x, y, 4, 3, 8, 14);
+  sphere(7, 33, 6, 2, 12, 16); sphere(66, 25, 5, 1.6, 12, 16);
+  // vassoio di base
+  sphere(36, 60, 35, 4, 9, 16, (x, y) => true); box(4, 62, 64, 2, x => 4 + (x < 10 ? 2 : 0));
+  // contorno scuro
+  const b = a.map(r => r.slice());
+  for (let y = 0; y < FH; y++) for (let x = 0; x < FW; x++) if (b[y][x] < 0 && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => (b[y + dy] || [])[x + dx] >= 0)) a[y][x] = 0;
+  return a;
+}
+function feastSpr() {
+  let s = sprCache.get('feast'); if (s) return s;
+  const a = feastIdx(), h = a.length, w = a[0].length, c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d');
+  const wc = document.createElement('canvas'); wc.width = w; wc.height = h; const wx = wc.getContext('2d'); wx.fillStyle = PORTRAIT_RAMP[16];
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) if (a[j][i] >= 0) { x.fillStyle = PORTRAIT_RAMP[a[j][i]]; x.fillRect(i, j, 1, 1); wx.fillRect(i, j, 1, 1); }
+  s = { c, wc, w, h }; sprCache.set('feast', s); return s;
+}
+function feastVec() { // versione Blu: la stessa montagna di portate in forme piatte
+  return { w: 72, h: 64, vec: () => {
+    rrect(47, 26, 24, 26, 3, P[0]); rrect(46, 25, 26, 3, 1.5, P[1]); ell(59, 25, 9, 2.4, P[2]);
+    rrect(2, 34, 30, 19, 2, P[2]); for (let i = 0; i < 4; i++) rf(2, 39 + i * 3.4, 30, 1.6, i % 2 ? 4 : 3); rrect(2, 34, 30, 5, 2, P[3]);
+    g.fillStyle = P[4]; g.beginPath(); g.ellipse(36, 30, 15, 7, 0, 0, Math.PI); g.fill(); rrect(21, 28.5, 30, 2.5, 1.2, P[4]);
+    ell(36, 25, 11, 6, P[3]); ell(38, 21, 4.5, 2.4, P[2]);
+    g.fillStyle = P[2]; g.beginPath(); g.ellipse(38, 12, 8.5, 8, 0, Math.PI, 0); g.fill(); rrect(30, 11, 17, 6, 1, P[4]);
+    rrect(44.6, 0, 1, 8, .5, P[4]);
+    ell(33, 47, 16, 9.5, P[1]); for (const x of [24, 31, 38]) rrect(x, 39, 1.2, 16, .6, P[4]); rrect(48, 42, 8, 3, 1.5, P[4]); circ(56, 42, 2, P[4]); circ(56, 45, 2, P[4]);
+    rrect(19.5, 26, 1.2, 16, .6, P[4]);
+    for (const [x, y] of [[10, 56], [17, 58], [55, 57], [62, 55], [67, 58]]) ell(x, y, 4, 3, P[3]);
+    ell(36, 60, 35, 4, P[4]); ell(7, 33, 6, 2, P[4]); ell(66, 25, 5, 1.6, P[4]);
+  } };
+}
+function avatarBox(x, y, w, h) { // l'avatar nella UI: ritratto a 17 rossi (Rossa) o personaggio stilizzato (Blu)
+  const S = THEME === 'serena';
+  g.save(); g.beginPath(); if (S) g.roundRect(x, y, w, h, 8); else g.rect(x, y, w, h); g.clip();
+  if (S) { rf(x, y, w, h, 3); draw(heroSpr('normal', 'idle'), x + w / 2, y + h * 2.3, 8.6); }
+  else { rf(x, y, w, h, 1); const s = ORIG.portraitSpr(GENDER, false); g.drawImage(s.c, 14, 6, 52, 62, x, y, w, h); }
+  g.restore();
+  if (!S) { rf(x - 2, y - 2, w + 4, 2, 4); rf(x - 2, y + h, w + 4, 2, 4); rf(x - 2, y, 2, h, 4); rf(x + w, y, 2, h, 4); }
+}
+SCENES.fight = () => {
+  const T = TX.fight, ser = () => THEME === 'serena';
+  const BX = 98, BY = 324, HX = 252, HY = 318, KB = 2.55;
+  const ENEMY = [{ n: T.enemy[0], dmg: 15, kind: 'plate' }, { n: T.enemy[1], dmg: 25, kind: 'lasagna' }, { n: T.enemy[2], dmg: 35, kind: 'roast' }, { n: T.enemy[3], dmg: 40, kind: 'dolci' }];
+  const pad = () => CONFIG.controlli === 'croce';
+  const btnRects = () => pad() ? [[14, 462, 88, 40], [106, 462, 88, 40], [14, 508, 88, 40], [106, 508, 88, 40]] : [[14, 462, 144, 42], [162, 462, 144, 42], [14, 510, 144, 42], [162, 510, 144, 42]];
+  const DP = { cx: 236, cy: 506, s: 20 }, AB = { a: [292, 490, 15], b: [270, 530, 13] };
+  return base({
+    phase: 'intro', hp: 150, hpD: 150, bhp: 120, bhpD: 120, turn: 0, scarpetta: true, alka: true, def: false, belly: 0,
+    hx: HX, hy: HY, hsy: 1, hshake: 0, bshake: 0, bsq: 1, bjump: 0, bflash: 0, walk: 0, down_: false, freeze: false,
+    nums: [], proj: [], flood: [], sub: null, cursor: 0, subCur: 0, msgText: '', msgT: 0, bread: 0, glass: null, press: null,
+    enter() { this.msg(T.intro); sfx.boss(); shake(4); this.at(1.4, () => { this.phase = 'menu'; this.msg(T.ask); }); },
+    msg(t) { this.msgText = t; this.msgT = this.t; live(t); },
+    num(text, x, y, big, heal) { this.nums.push({ text: String(text), x, y, t: 0, big, heal }); sfx.blip(); },
+    hurtBoss(d) { let nb = this.bhp - d; if (nb <= 0) { nb = 1 + Math.floor(Math.random() * 4); this.at(0.5, () => this.msg(T.resist)); } this.bhp = nb; },
+    hurtHero(d) { this.hp = Math.max(1, this.hp - d); },
+    act(fn) { if (this.phase !== 'menu' && this.phase !== 'sub') return; this.phase = 'busy'; this.sub = null; sfx.blip(); fn(); },
+    attack() {
+      this.msg(T.attack); const d = 15 + Math.floor(Math.random() * 6);
+      this.hsy = 0.85; this.at(0.2, () => { this.hsy = 1; this.dash = { t0: this.t, d: 0.16 }; sfx.throw(); });
+      this.at(0.36, () => this.impact(d, false));
+      this.at(0.62, () => { this.back = { t0: this.t, d: 0.18 }; });
+      this.at(1.3, () => this.enemyTurn());
+    },
+    skillScarpetta() {
+      this.scarpetta = false; this.msg(T.scarpetta); this.bread = 1; sfx.charge();
+      this.at(0.75, () => { this.dash = { t0: this.t, d: 0.14 }; });
+      this.at(0.9, () => { this.impact(35 + Math.floor(Math.random() * 6), true); this.bread = 0; });
+      this.at(1.2, () => { this.back = { t0: this.t, d: 0.2 }; });
+      this.at(2.0, () => this.enemyTurn());
+    },
+    skillBottone() {
+      this.msg(T.bottone); this.turnAway = true;
+      this.at(0.25, () => { sfx.pop(); this.def = true; this.belly = 1; parts.push({ x: this.hx - 4, y: this.hy - 18, vx: 70, vy: -160, life: 0.9, c: 4, sz: 3 }); });
+      this.at(0.55, () => { this.turnAway = false; this.msg(T.difesa); sfx.success(); });
+      this.at(1.6, () => this.enemyTurn());
+    },
+    useAlka() {
+      this.alka = false; this.msg(T.alka); this.glass = { t0: this.t }; sfx.fizz();
+      this.at(1.2, () => { const b0 = this.hp; this.hp = Math.min(150, this.hp + 20); this.num('+' + (this.hp - b0), this.hx, this.hy - 70, false, true); sfx.heal(); });
+      this.at(1.6, () => { this.glass = null; });
+      this.at(2.2, () => this.enemyTurn());
+    },
+    flee() { this.msg(T.fuga1); this.run = { t0: this.t }; this.at(1.0, () => this.msg(T.fuga2)); this.at(2.0, () => { this.run = null; this.phase = 'menu'; this.msg(T.ask); }); },
+    impact(d, big) { this.hurtBoss(d); this.bflash = 0.12; this.bshake = big ? 0.5 : 0.25; shake(big ? 6 : 2); big ? sfx.bigHit() : sfx.hit(); burst(BX + 50, BY - 80, big ? 24 : 12, [3, 4], big ? 160 : 100); this.num(d, BX + 20, BY - 176, big); },
+    enemyTurn() {
+      this.phase = 'enemy';
+      if (this.turn >= 4) { this.finale(); return; }
+      const e = ENEMY[this.turn++]; this.msg(T.uses + ' ' + e.n); this.bsq = 0.92; sfx.charge();
+      this.at(0.45, () => { this.bsq = 1; this.bjump = 0.3; this.throwFood(e.kind); });
+      this.at(e.kind === 'dolci' ? 1.25 : 0.95, () => {
+        let d = e.dmg; if (this.def) { d = Math.round(d / 2); this.def = false; this.belly = 0.5; this.at(0.3, () => this.msg(T.blocked)); }
+        this.hurtHero(d); this.num(d, this.hx, this.hy - 66, false); this.hshake = 0.35; sfx.ouch(); shake(3);
+        if (e.kind === 'lasagna') { this.hsy = 0.35; this.at(0.3, () => { this.hsy = 1; }); }
+      });
+      this.at(e.kind === 'dolci' ? 2.3 : 2.0, () => { this.phase = 'menu'; this.msg(T.ask); });
+    },
+    throwFood(kind) {
+      const t0 = this.t, P0 = [BX + 40, BY - 90];
+      if (kind === 'plate') for (let i = 0; i < 5; i++) this.proj.push({ kind: 'plate', x0: P0[0], y0: P0[1] + i * 6, x1: this.hx + rnd(-8, 8), y1: this.hy - 30, t0: t0 + i * 0.08, d: 0.4, arc: 50 });
+      else if (kind === 'lasagna') this.proj.push({ kind: 'lasagne', x0: this.hx, y0: 40, x1: this.hx, y1: this.hy - 10, t0, d: 0.45, arc: 0 });
+      else if (kind === 'roast') this.proj.push({ kind: 'arrosto', x0: P0[0], y0: P0[1] - 40, x1: this.hx - 6, y1: this.hy - 30, t0, d: 0.45, arc: 90 });
+      else for (let i = 0; i < 6; i++) this.proj.push({ kind: i % 2 ? 'panettone' : 'pandoro', x0: this.hx + rnd(-30, 30), y0: -20 - i * 14, x1: this.hx + rnd(-14, 14), y1: this.hy - 4, t0: t0 + i * 0.1, d: 0.4, arc: 0 });
+      sfx.throw();
+    },
+    finale() {
+      this.phase = 'final'; this.freeze = true; MU.stop(0.05); this.msg(T.uses);
+      this.at(0.9, () => { this.msg(T.final); this.cap(T.final, { y: 150, size: 13, dur: 1.9 }); this.bsq = 0.85; sfx.boom(); shake(5); });
+      this.at(1.6, () => { this.bsq = 1; this.bjump = 0.5; sfx.avalanche(); for (let i = 0; i < 70; i++) this.flood.push({ x0: BX + 40 + rnd(-20, 20), y0: BY - 90 + rnd(-40, 30), x1: rnd(120, 316), y1: rnd(200, 330), t0: this.t + i * 0.025, d: 0.5, k: pick(['plate', 'plate', 'pasta', 'patate']) }); });
+      this.at(3.0, () => { this.num(999, this.hx - 30, this.hy - 70, true); this.hp = 0; shake(8); sfx.ouch(); this.down_ = true; });
+      this.at(4.2, () => { this.phase = 'defeat'; this.msg(T.defeat); this.cap(T.defeat, { y: 170, size: 13, dur: 2.2 }); sfx.defeat(); });
+      this.at(6.6, () => { this.msg(T.end); this.cap(T.end, { y: 170, size: 12, dur: 2.4 }); sfx.voice(); });
+      this.at(9.2, () => CONFIG.provaCenone ? setScene('fight') : go('domande'));
+    },
+    // ---------- input ----------
+    choose(i) {
+      if (i === 0) this.act(() => this.attack());
+      else if (i === 1) { this.phase = 'sub'; this.sub = 'skill'; this.subCur = 0; sfx.blip(); }
+      else if (i === 2) { this.phase = 'sub'; this.sub = 'item'; this.subCur = 0; sfx.blip(); }
+      else this.act(() => this.flee());
+    },
+    subRows() {
+      const back = { label: T.back, ok: true, fn: () => { this.phase = 'menu'; this.sub = null; sfx.blip(); } };
+      const r = this.sub === 'skill'
+        ? [{ label: T.skills[0] + (this.scarpetta ? '  x1' : '  (USATA)'), ok: this.scarpetta, fn: () => this.scarpetta ? this.act(() => this.skillScarpetta()) : sfx.nope() },
+           { label: T.skills[1], ok: true, fn: () => this.act(() => this.skillBottone()) }, back]
+        : [{ label: T.item + (this.alka ? '  x1' : '  x0'), ok: this.alka, fn: () => this.alka ? this.act(() => this.useAlka()) : sfx.nope() }, back];
+      const w = pad() ? 180 : 292;
+      return r.map((o, i) => Object.assign(o, { x: 14, y: 462 + i * 31, w }));
+    },
+    move(dx, dy) { // croce direzionale
+      sfx.blip(); this.press = { k: dx < 0 ? 'l' : dx > 0 ? 'r' : dy < 0 ? 'u' : 'd', t: this.t };
+      if (this.phase === 'menu') { if (dy) this.cursor = (this.cursor + 2) % 4; if (dx) this.cursor ^= 1; }
+      else if (this.phase === 'sub') { const n = this.subRows().length; if (dy) this.subCur = (this.subCur + dy + n) % n; }
+    },
+    confirm() { this.press = { k: 'a', t: this.t }; if (this.phase === 'menu') this.choose(this.cursor); else if (this.phase === 'sub') this.subRows()[this.subCur].fn(); },
+    cancel() { this.press = { k: 'b', t: this.t }; if (this.phase === 'sub') { this.phase = 'menu'; this.sub = null; sfx.blip(); } },
+    down(p) {
+      if (pad()) { // croce + A/B
+        const { cx, cy, s } = DP, dx = p.x - cx, dy = p.y - cy;
+        if (Math.abs(dx) < s * 1.8 && Math.abs(dy) < s * 1.8 && Math.hypot(dx, dy) > 6) { if (Math.abs(dx) > Math.abs(dy)) this.move(Math.sign(dx), 0); else this.move(0, Math.sign(dy)); return; }
+        if (Math.hypot(p.x - AB.a[0], p.y - AB.a[1]) < AB.a[2] + 10) { this.confirm(); return; }
+        if (Math.hypot(p.x - AB.b[0], p.y - AB.b[1]) < AB.b[2] + 10) { this.cancel(); return; }
+      }
+      if (this.phase === 'menu') { const i = btnRects().findIndex(([x, y, w, h]) => p.x > x - 3 && p.x < x + w + 3 && p.y > y - 3 && p.y < y + h + 3); if (i >= 0) { this.cursor = i; this.choose(i); } }
+      else if (this.phase === 'sub') { const rows = this.subRows(), i = rows.findIndex(r => p.y > r.y - 2 && p.y < r.y + 29 && p.x > r.x && p.x < r.x + r.w); if (i >= 0) { this.subCur = i; rows[i].fn(); } }
+    },
+    key(k) {
+      if (k === 'ArrowUp') this.move(0, -1); else if (k === 'ArrowDown') this.move(0, 1); else if (k === 'ArrowLeft') this.move(-1, 0); else if (k === 'ArrowRight') this.move(1, 0);
+      else if (k === 'Enter' || k === ' ' || k === 'a' || k === 'A') this.confirm(); else if (k === 'Escape' || k === 'Backspace' || k === 'b' || k === 'B') this.cancel();
+    },
+    update(dt) {
+      this.hpD += (this.hp - this.hpD) * Math.min(1, dt * 6); this.bhpD += (this.bhp - this.bhpD) * Math.min(1, dt * 5);
+      this.hshake = Math.max(0, this.hshake - dt); this.bshake = Math.max(0, this.bshake - dt); this.bflash = Math.max(0, this.bflash - dt); this.bjump = Math.max(0, this.bjump - dt);
+      for (const n of this.nums) n.t += dt; this.nums = this.nums.filter(n => n.t < (n.text === '999' ? 2.2 : 1.1));
+      if (this.dash) { const k = clamp((this.t - this.dash.t0) / this.dash.d, 0, 1); if (!this.back) this.hx = lerp(HX, BX + 90, k); }
+      if (this.back) { const k = clamp((this.t - this.back.t0) / this.back.d, 0, 1); this.hx = lerp(BX + 90, HX, k); if (k >= 1) { this.back = null; this.dash = null; this.hx = HX; } }
+      if (this.run) { const k = this.t - this.run.t0; this.hx = k < 0.5 ? lerp(HX, 300, k / 0.5) : k < 1.2 ? 300 : lerp(300, HX, clamp((k - 1.2) / 0.5, 0, 1)); this.walk += dt; }
+      for (const p of this.proj) if (this.t - p.t0 > p.d + 0.05 && !p.done) { p.done = true; burst(p.x1, p.y1, 5, [3, 4], 70); }
+      this.proj = this.proj.filter(p => this.t - p.t0 < p.d + 0.1);
+    },
+    drawFood(kind, x, y, k) {
+      if (kind === 'plate') { pixEllipse(x, y, 9, 4, 4, 2); pixEllipse(x, y, 6, 2, 3, 2); }
+      else if (kind === 'pandoro') { if (ser()) poly([[x, y - 16], [x + 9, y], [x - 9, y]], P[4]); else for (let i = 0; i < 4; i++) rf(x - 2 - i * 2, y - 14 + i * 4, 4 + i * 4, 4, i % 2 ? 4 : 3); }
+      else draw(foodSpr(kind), x, y, k);
+    },
+    draw() {
+      const S = ser();
+      rf(0, 0, W, H, 0); rf(0, 60, W, 262, 1); rf(0, 322, W, 6, S ? 3 : 2);
+      if (S) { // finestre con la neve che cade
+        const snowIn = (x, y, w, h, n, seed) => { g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip();
+          for (let i = 0; i < n; i++) { const sp = 9 + (i % 3) * 4, fy = y - 4 + ((this.t * sp + i * 23 + seed) % (h + 8)), fx = x + 3 + ((i * 37 + seed) % (w - 6)) + Math.sin(this.t * 1.3 + i * 1.7) * 2; circ(fx, fy, i % 3 ? 1 : 1.4, P[4]); }
+          g.restore(); };
+        rrect(232, 96, 56, 70, 4, P[0]); circ(274, 111, 6, P[4]); snowIn(234, 98, 52, 66, 14, 0); rf(259, 96, 2, 70, 1); rf(232, 130, 56, 2, 1);
+        rrect(40, 92, 70, 44, 4, P[4]); rrect(45, 97, 60, 34, 2, P[3]); snowIn(45, 97, 60, 34, 12, 11); rf(74, 97, 2, 34, 4); }
+      else { rf(232, 96, 56, 70, 0); for (let i = 0; i < 8; i++) rf(236 + (i * 19) % 48, 100 + (i * 23) % 60, 2, 2, 3); rf(40, 92, 70, 44, 0); rf(43, 95, 64, 38, 2); ditherCover(0, 60, W, 262, .25, 2, 0);
+        const snowPx = (x, y, w, h, n, seed, col) => { for (let i = 0; i < n; i++) { const sp = 8 + (i % 3) * 4, fy = Math.floor(y + ((this.t * sp + i * 23 + seed) % h)), fx = Math.floor(x + ((i * 37 + seed) % (w - 2)) + Math.round(Math.sin(this.t * 1.3 + i * 1.7) * 2)); if (fx >= x && fx <= x + w - 2) rf(fx, fy, i % 4 ? 2 : 3, i % 4 ? 2 : 3, col); } };
+        snowPx(233, 97, 54, 66, 24, 0, 4); rf(258, 96, 3, 70, 1); rf(232, 128, 56, 3, 1);
+        snowPx(43, 95, 64, 36, 16, 11, 4); rf(74, 95, 2, 38, 0); }
+      rf(170, 60, 2, 40, 0); if (S) poly([[154, 110], [188, 110], [180, 98], [162, 98]], P[0]); else { rf(156, 100, 30, 10, 2); rf(156, 100, 30, 2, 3); }
+      // nome e vita del Cenone
+      text(T.boss, 14, 12, { size: 9, align: 'left', col: 4 });
+      const bw = 292, bf = clamp(this.bhpD / 120, 0, 1);
+      if (S) { rrect(14, 32, bw, 12, 6, P[1]); rrect(14, 32, Math.max(12, bw * bf), 12, 6, P[4]); }
+      else { rf(12, 30, bw + 4, 16, 0); rf(14, 32, bw, 12, 1); rf(14, 32, Math.round(bw * bf), 12, 3); rf(14, 32, Math.round(bw * bf), 3, 4); }
+      text(Math.max(0, Math.round(this.bhpD)) + ' / 120 HP', 306, 50, { size: 7, align: 'right', col: 4 });
+      // il Cenone: una montagna di portate
+      const idle = this.freeze ? 0 : Math.round(Math.sin(this.t * 2) * 1), bs = this.bshake > 0 ? Math.round(Math.sin(this.t * 80) * 4) : 0, jy = this.bjump > 0 ? -Math.round(Math.sin(this.bjump / 0.3 * Math.PI) * 6) : 0;
+      draw(S ? feastVec() : feastSpr(), BX + bs, BY + idle + jy, KB, { sy: this.bsq, sx: 2 - this.bsq, white: this.bflash > 0 });
+      // il protagonista, rivolto a sinistra, con la forchetta
+      if (!this.down_) {
+        const hs = this.hshake > 0 ? Math.round(Math.sin(this.t * 70) * 3) + 3 : 0, wl = this.run ? (Math.floor(this.walk * 8) % 2 ? 'a' : 'b') : this.dash && !this.back ? 'a' : 'idle';
+        const facingRight = !!this.turnAway || !!(this.run && this.t - this.run.t0 < 0.5);
+        let hspr; const fi = wl === 'a' ? 1 : wl === 'b' ? 2 : 0, br = wl === 'idle' && !this.freeze ? Math.floor(this.t * 1.7) % 2 : 0, bl = (this.t + (GENDER === 'f' ? 1.1 : 0)) % 3.4 < 0.14 ? 1 : 0;
+        hspr = S ? heroSpr(this.hp < 50 ? 'sad' : bl && wl === 'idle' ? 'blink' : 'normal', wl) : spr('h16' + GENDER + 'left' + fi + br + bl, () => { // respiro: testa giù di un pixel; battito di ciglia
+          let r = HERO16[GENDER]['left' + fi].slice(); if (br) { r.splice(11, 1); r.unshift('................'); }
+          if (bl) { const ey = br ? 9 : 8; r[ey] = r[ey].slice(0, 4) + '4' + r[ey].slice(5); r[ey + 1] = r[ey + 1].slice(0, 3) + '00' + r[ey + 1].slice(5); }
+          return r; });
+        const brS = S && wl === 'idle' && !this.freeze ? 1 + Math.sin(this.t * 3.6) * 0.022 : 1; // Blu: respiro morbido
+        draw(hspr, this.hx + hs, this.hy, 3, { sy: this.hsy * brS, sx: 1 + this.belly * 0.18, flip: !S && facingRight });
+        const fx = this.hx + hs + (S ? (facingRight ? 13 : -15) : (facingRight ? 18 : -20)), fy = this.hy - (S ? 14 : 8) * this.hsy + (S ? 0 : br);
+        if (!this.bread) { if (S) { rf(fx, fy - 12, 2, 13, 4); rf(fx - 2, fy - 14, 6, 2, 4); for (let i = 0; i < 3; i++) rf(fx - 2 + i * 2.5, fy - 19, 1, 5, 4); } else { rf(fx - 1, fy - 22, 5, 25, 0); rf(fx - 3, fy - 33, 9, 14, 0); rf(fx, fy - 21, 2, 23, 4); rf(fx - 2, fy - 22, 6, 3, 4); for (let i = 0; i < 4; i++) rf(fx - 2 + i * 2, fy - 32, 1, 11, i % 2 ? 4 : 4); for (let i = 0; i < 3; i++) rf(fx - 1 + i * 2, fy - 32, 1, 10, 0); } }
+        else { const by = this.hy - 64 + Math.sin(this.t * 10) * 2; if (S) rrect(this.hx - 10, by, 22, 10, 5, P[3]); else { rf(this.hx - 10, by, 22, 9, 3); rf(this.hx - 8, by + 1, 6, 2, 4); rf(this.hx + 2, by + 1, 6, 2, 4); } if (Math.floor(this.t * 10) % 2) burst(this.hx, by, 1, [4], 40); }
+        if (this.glass) { const k = this.t - this.glass.t0, gx = this.hx - 22, gy = this.hy - 6;
+          if (S) { rrect(gx - 6, gy - 18, 12, 18, 2, P[4]); rrect(gx - 5, gy - 12, 10, 11, 1, P[3]); } else { rf(gx - 6, gy - 18, 12, 18, 4); rf(gx - 5, gy - 12, 10, 11, 2); }
+          if (k < 0.4) rf(gx - 3, gy - 40 + k * 60, 6, 4, 4);
+          for (let i = 0; i < 5; i++) pixEllipse(gx - 3 + (i % 3) * 3, gy - 4 - ((k * 30 + i * 6) % 14), 1.5, 1.5, 4, 1);
+        }
+      } else draw(S ? heroSpr('hit') : spr('h16' + GENDER + 'down0', () => HERO16[GENDER].down0), this.hx + 4, this.hy, 3, { sy: 0.35, sx: 1.5 });
+      for (const p of this.proj) { if (this.t < p.t0) continue; const k = clamp((this.t - p.t0) / p.d, 0, 1); this.drawFood(p.kind, lerp(p.x0, p.x1, k), lerp(p.y0, p.y1, k) - Math.sin(Math.PI * k) * p.arc, p.kind === 'lasagne' ? 7 : 3); }
+      for (const f of this.flood) { if (this.t < f.t0) continue; const k = easeOut(clamp((this.t - f.t0) / f.d, 0, 1)); this.drawFood(f.k, lerp(f.x0, f.x1, k), lerp(f.y0, f.y1, k) - Math.sin(Math.PI * k) * 60, 3); }
+      for (const n of this.nums) { const life = n.text === '999' ? 2.2 : 1.1, up = Math.min(1, n.t * 5), bounce = n.t < 0.3 ? -Math.sin(n.t / 0.3 * Math.PI) * 10 : 0; g.globalAlpha = n.t > life - 0.3 ? (life - n.t) / 0.3 : 1; text(n.text, n.x, n.y - up * 14 + bounce, { size: n.big ? (n.text === '999' ? 30 : 18) : 13, col: 4 }); g.globalAlpha = 1; }
+      // ---------- interfaccia ----------
+      const box = (x, y, w, h) => { if (S) rrect(x, y, w, h, 10, P[0]); else { rf(x - 2, y - 2, w + 4, h + 4, 4); rf(x, y, w, h, 0); rf(x + 2, y + 2, w - 4, h - 4, 1); } };
+      box(8, 336, 304, 52); text(this.msgText, 18, 346, { size: 8, align: 'left', col: 4, maxW: 284, reveal: Math.floor((this.t - this.msgT) * 45) });
+      // stato del protagonista con avatar, sopra i comandi
+      box(8, 394, 304, 58); avatarBox(14, 399, 40, 48);
+      text(T.hero, 64, 402, { size: 9, align: 'left', col: 4 });
+      text('HP ' + Math.max(0, Math.round(this.hpD)) + ' / 150', 302, 403, { size: 8, align: 'right', col: 4 });
+      const hf = clamp(this.hpD / 150, 0, 1);
+      if (S) { rrect(64, 426, 238, 12, 6, P[1]); if (hf > 0) rrect(64, 426, Math.max(12, 238 * hf), 12, 6, P[4]); }
+      else { rf(62, 424, 242, 16, 0); rf(64, 426, 238, 12, 2); rf(64, 426, Math.round(238 * hf), 12, 3); rf(64, 426, Math.round(238 * hf), 3, 4); }
+      if (this.def) text('DIFESA', 64, 443, { size: 5, align: 'left', col: 4 });
+      // comandi
+      box(8, 456, pad() ? 192 : 304, 104);
+      const act = this.phase === 'menu' || this.phase === 'sub', hide = this.phase === 'final' || this.phase === 'defeat';
+      if (!hide) {
+        const cursorAt = (x, y) => { const bl = Math.floor(this.t * 3) % 2 ? 0 : 2; if (S) poly([[x + bl, y], [x + 9 + bl, y + 6], [x + bl, y + 12]], P[4]); else { rf(x + bl, y, 3, 12, 4); rf(x + 3 + bl, y + 2, 3, 8, 4); rf(x + 6 + bl, y + 4, 3, 4, 4); } };
+        if (this.phase === 'sub') {
+          this.subRows().forEach((r, i) => { if (S) rrect(r.x, r.y, r.w, 27, 8, P[r.ok ? 2 : 1]); text(r.label, r.x + 20, r.y + (S ? 6 : 9), { size: 7, align: 'left', col: r.ok ? 4 : 2 }); if (i === this.subCur) cursorAt(r.x + 5, r.y + 7); });
+        } else {
+          btnRects().forEach(([x, y, w, h], i) => {
+            g.globalAlpha = act ? 1 : 0.4;
+            if (S && !pad()) rrect(x, y, w, h, 10, P[this.cursor === i ? 2 : 1]);
+            text(T.menu[i], x + 20, y + (S ? 10 : 15), { size: pad() ? 8 : 10, align: 'left', col: 4 });
+            if (this.cursor === i && act) cursorAt(x + 5, y + 14);
+            g.globalAlpha = 1;
+          });
+        }
+      }
+      if (pad()) { // croce direzionale e pulsanti A / B, stile console portatile
+        const { cx, cy, s } = DP, pr = this.press && this.t - this.press.t < 0.12 ? this.press.k : '';
+        const key = (k, x, y, w, h) => { if (S) rrect(x, y, w, h, 4, P[pr === k ? 3 : 0]); else { rf(x, y, w, h, pr === k ? 3 : 0); rf(x, y, w, 2, 2); } };
+        if (S) rrect(cx - s * 1.5 - 4, cy - s * 1.5 - 4, s * 3 + 8, s * 3 + 8, 12, P[1]); else { rf(cx - s * 1.5 - 4, cy - s * 1.5 - 4, s * 3 + 8, s * 3 + 8, 1); }
+        key('u', cx - s / 2, cy - s * 1.5, s, s); key('d', cx - s / 2, cy + s / 2, s, s); key('l', cx - s * 1.5, cy - s / 2, s, s); key('r', cx + s / 2, cy - s / 2, s, s); key('', cx - s / 2, cy - s / 2, s, s);
+        for (const [k, [x, y, r]] of [['a', AB.a], ['b', AB.b]]) { if (S) circ(x, y, r, P[pr === k ? 4 : 2]); else pixEllipse(x, y, r, r, pr === k ? 4 : 3, 2); text(k.toUpperCase(), x, y - 5, { size: 8, col: S ? (pr === k ? 0 : 4) : (pr === k ? 0 : 4), outline: false, fixed: true }); }
+      }
     }
   });
 };
@@ -1996,12 +2389,17 @@ SCENES.carte = () => {
       const me = sum(this.mine);
       if (me >= 6 && me <= 7.5) { this.cap(T.almost, { y: 34, size: 12, dur: 2, cps: 14 }); this.expr = 'happy'; sfx.suspense(); } else this.cap(T.turn, { y: 34, size: 11, dur: 2, cps: 20 });
       this.at(1.2, () => { this.shown = 1; sfx.card(); });
-      zv.slice(1).forEach((v, i) => this.at(2.0 + i * 0.85, () => {
-        this.deal(this.hers, mk(v)); this.shown = this.hers.length;
-        if (!this.again && sum(this.hers) > me && i < zv.length - 2) { this.again = true; floatText(T.again, this.zx, 150, { dur: 1.2, size: 10 }); sfx.zia('talk'); }
-        else if (Math.random() < .4) sfx.zia('short');
-      }));
-      this.at(2.0 + (zv.length - 1) * 0.85 + 0.6, () => this.boss());
+      let tz = 2.0; // a ogni carta la zia dice «CARTA!», a volte dopo aver finto di pensarci un attimo
+      zv.slice(1).forEach((v, i) => {
+        if (Math.random() < .45) { this.at(tz, () => { floatText(pick(T.ziaPensa), this.zx + 82, 132, { dur: 0.75, size: 9 }); }); tz += 0.75 + Math.random() * 0.3; }
+        this.at(tz, () => { floatText(T.ziaCarta, this.zx + 82, 132, { dur: 0.6, size: 11 }); sfx.zia('short'); });
+        this.at(tz + 0.32, () => {
+          this.deal(this.hers, mk(v)); this.shown = this.hers.length;
+          if (!this.again && sum(this.hers) > me && i < zv.length - 2) { this.again = true; this.at(0.3, () => { floatText(T.again, this.zx + 82, 108, { dur: 1.1, size: 10 }); sfx.zia('talk'); }); }
+        });
+        tz += 0.95;
+      });
+      this.at(tz + 0.4, () => this.boss());
     },
     boss() {
       this.phase = 'boss'; this.scream = true; MU.stop(0.02); sfx.ziaWin(); shake(8); this.expr = 'shock';
@@ -2285,7 +2683,7 @@ SCENES.fuga = () => {
         rf(30, 506, 260, 8, 0); rf(32, 508, Math.round(256 * clamp((this.hx - X0) / (XG - X0), 0, 1)), 4, 3);
         rf(288, 500, 6, 20, 4);
         const hold = this.holding();
-        text(this.phase === 'caught' ? 'BECCATO!' : hold ? 'AVANZI...' : 'FERMO', 160, 528, { size: 8, col: hold || this.phase === 'caught' || THEME === 'serena' ? 4 : 2 });
+        text(this.phase === 'caught' ? (GENDER === 'f' ? 'BECCATA!' : 'BECCATO!') : hold ? 'AVANZI...' : (GENDER === 'f' ? 'FERMA' : 'FERMO'), 160, 528, { size: 8, col: hold || this.phase === 'caught' || THEME === 'serena' ? 4 : 2 });
       }
       if (this.line && this.grabR) bubble(this.line, 160, 220, { size: 12, tail: 'down', tx: this.grabR.x, pad: 8, maxW: 260 });
     }
