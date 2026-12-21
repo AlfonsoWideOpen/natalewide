@@ -66,10 +66,13 @@ const CONFIG = {
   transition: 0.4,       // durata (s) di mezza dissolvenza a blocchi tra scene
   auguri:  { waves: [2, 3, 3, 4], speed: 0.17, speedUp: 0.035, waveGap: 1.6, avanzamento: 0.9 }, // somma waves = auguri da respingere; speed = profondità percorsa al secondo (0 orizzonte, 1 davanti a te)
   cenone:  { minimoMosse: 8, intervalloInizio: 1.3, intervalloFine: 0.75, accelera: 14, doppia: 4, maxDurata: 25, gonfiore: 0.012 }, // svuota il piatto: il cibo arriva sempre più in fretta; maxDurata = poi finisce comunque
-  domande: { durata: 15, gapStart: 1.05, gapEnd: 0.28, speedStart: 95, speedEnd: 215, maxOnScreen: 8, finalSpeed: 165, spiraglio: 44, cuori: 4 }, // spiraglio = px liberi accanto alla domanda finale // raffica: sempre più domande, sempre più veloci
+  domande: { durata: 15, gapStart: 1.17, gapEnd: 0.31, speedStart: 95, speedEnd: 215, maxOnScreen: 8, finalSpeed: 290, spiraglio: 44, cuori: 5 }, // gap +11% = circa 10% di domande in meno, stessa velocità // spiraglio = px liberi accanto alla domanda finale // raffica: sempre più domande, sempre più veloci
   tombola: { uguali: 2, altri: 3, tempo: 2.0 }, // cartella casuale 1-90; 'uguali' estratti sono sulla cartella, 'altri' no; tempo = secondi per i numeri che non hai
-  sorriso: { start: 0.3, decay: 0.14, decayGrow: 0.03, tap: 0.095, resistenza: 0.6, durata: 8, soglia: 0.85 }, // soglia = riempimento che basta per vincere, // servono ~8 tocchi/s costanti; più la barra è piena, più resiste // bisogna RIEMPIRE la barra entro 'durata' secondi
+  sorriso: { start: 0.3, decay: 0.14, decayGrow: 0.03, tap: 0.095, resistenza: 0.6, durata: 8, soglia: 0.80 }, // soglia = riempimento che basta per vincere, // servono ~8 tocchi/s costanti; più la barra è piena, più resiste // bisogna RIEMPIRE la barra entro 'durata' secondi
   fuga:    { speed: 52, pausaInizio: 1.7, pausaFine: 0.45, avvisoInizio: 0.8, avvisoFine: 0.42, sguardo: 1.3, grazia: 0.15, respinta: 52 }, // più ti avvicini alla porta, più spesso e più in fretta si girano
+  // battaglia col Cenone: equilibrata (~50% di vittorie giocando con criterio; ~70% usando bene tutto, ~25% solo attacchi)
+  fight: { hpEroe: 150, hpCenone: 140, attacco: [14, 22], critico: 0.15, scarpetta: [32, 40], alka: 20, amaro: 5, difesa: 0.75, schivata: 0.12,
+    portate: [[14, 21], [21, 31], [28, 38], [33, 43]], giro: 4 }, // portate in ciclo; a ogni giro completo +giro danni
   finale:  { attesaVittoria: 2.0, pausaCapodanno: 2.4, attesaSaluti: 8.5, lampi: [0.7, 3.1, 5.6], svelamento: 3.6 }, // lampi = secondi dei fulmini; svelamento = durata della comparsa lenta della domanda // pausaCapodanno = durata dei puntini di sospensione
   musica: { volume: 0.6, eco: 0.3, // una traccia per schermata (null = silenzio); i brani sono in MUSIC_TRACKS
     scene: { title: 'titolo', scelta: 'scelta', auguri: 'auguri', campanello: 'attesa', cenone: 'cenone', fight: 'fight', domande: 'domande', tombola: 'boss', carte: 'boss', regalo: 'regalo', fuga: 'fuga', finale: null, saluti: 'saluti' } },
@@ -93,10 +96,10 @@ const CONFIG = {
       fixed: 'HAI MESSO SU QUALCHE CHILO?', final: 'MA QUANDO TI SISTEMI?!', win: 'INTERROGATORIO SUPERATO.', after: 'COMUNQUE SEI DIMAGRIT{O|A}.' },
     tombola: { l1: 'BOSS FIGHT: LA ZIA.', l2: 'NON PERDE DAL 1987.', hint: 'SEGNA I NUMERI!', estratto: 'ESTRATTO', bar: 'CARTELLA',
       almost: 'STAI PER VINCERE...', none: 'NON CE L\'HAI', prev: 'USCITI', scream: 'TOMBOLAAAAAA!', lose: 'LA ZIA VINCE.', lose2: 'COME SEMPRE.', boss: 'ZIA  LV 99' },
-    fight: { boss: 'CENONE DI NATALE', hero: 'TU', menu: ['ATTACCO', 'ABILITÀ', 'OGGETTI', 'FUGA'], skills: ['SCARPETTA', 'SLACCIA IL BOTTONE'], item: 'ALKA-SELTZER', back: 'INDIETRO',
+    fight: { boss: 'CENONE DI NATALE', hero: 'TU', menu: ['ATTACCO', 'ABILITÀ', 'OGGETTI', 'FUGA'], skills: ['SCARPETTA', 'SLACCIA IL BOTTONE'], item: 'ALKA-SELTZER', item2: 'AMARO DIGESTIVO', back: 'INDIETRO',
       intro: 'IL CENONE DI NATALE TI SBARRA LA STRADA!', ask: 'COSA FAI?', attack: 'ATTACCHI CON LA FORCHETTA!', scarpetta: 'SCARPETTA! IL PANE BRILLA...', bottone: 'TI SLACCI IL BOTTONE DEI PANTALONI...', difesa: 'DIFESA AUMENTATA!',
-      alka: 'BEVI UN ALKA-SELTZER.', fuga1: 'NON PUOI FUGGIRE.', fuga2: 'LA NONNA TI GUARDA.', resist: 'IL CENONE NON MOLLA!', blocked: 'IL BOTTONE ATTUTISCE IL COLPO!',
-      uses: 'IL CENONE USA...', enemy: ['ANTIPASTI!', 'PRIMI!', 'SECONDI!', 'DOLCI!'], final: 'RICHIAMINO DI ANTIPASTI!', defeat: 'SEI {STATO|STATA} SCONFITT{O|A}.', end: '«MA NON HAI MANGIATO NIENTE!»' },
+      alka: 'BEVI UN ALKA-SELTZER.', amaro: 'BEVI UN AMARO DIGESTIVO...', amaroOk: 'ATTACCO AUMENTATO!', fuga1: 'NON PUOI FUGGIRE.', fuga2: 'LA NONNA TI GUARDA.', resist: 'IL CENONE NON MOLLA!', blocked: 'IL BOTTONE ATTUTISCE IL COLPO!', crit: 'COLPO CRITICO!', miss: 'SCHIVATO!', attiva: 'ATTIVA',
+      uses: 'IL CENONE USA...', enemy: ['ANTIPASTI!', 'PRIMI!', 'SECONDI!', 'DOLCI!'], bis: 'BIS DI ', win: 'HAI SCONFITTO IL CENONE!', winEnd: '«MA C\'È ANCORA IL PANETTONE!»', final: 'RICHIAMINO DI ANTIPASTI!', defeat: 'SEI {STATO|STATA} SCONFITT{O|A}.', end: '«MA NON HAI MANGIATO NIENTE!»' },
     carte: { l1: 'BOSS FIGHT: LA ZIA.', l2: 'NON PERDE DAL 1987.', hint: 'SETTE E MEZZO: CARTA O STAI?', carta: 'CARTA', sto: 'STO', tu: 'TU', zia: 'ZIA', almost: 'STAI PER VINCERE...', turn: 'TOCCA ALLA ZIA...', bust: 'SBALLATO!', again: 'ANCORA?!', ziaCarta: 'CARTA!', ziaPensa: ['MMH...', 'VEDIAMO...', 'UHM...'], stop: 'MEGLIO FERMARSI...', scream: 'SETTE E MEZZO!', lose: 'LA ZIA VINCE.', lose2: 'COME SEMPRE.' },
     regalo: { l1: 'È IL MOMENTO DEI REGALI!', open: 'APRI!', socks: 'UN PAIO DI CALZINI.', ask: 'TI PIACCIONO?', hint: 'MANTIENI IL SORRISO!', tap: 'TIENI LA BARRA OLTRE LA TACCA FINO ALLA FINE!', bar: 'SORRISO', end: 'MA CERTO CHE MI PIACCIONO!', nope: 'NON È VERO!' },
     fuga: { l1: 'È ORA DI ANDARE.', l2: 'MA NON FARTI NOTARE.', h1: 'TIENI PREMUTO PER AVANZARE.', h2: 'RILASCIA PER FERMARTI.',
@@ -1934,57 +1937,76 @@ function avatarBox(x, y, w, h) { // l'avatar nella UI: ritratto a 17 rossi (Ross
   if (!S) { rf(x - 2, y - 2, w + 4, 2, 4); rf(x - 2, y + h, w + 4, 2, 4); rf(x - 2, y, 2, h, 4); rf(x + w, y, 2, h, 4); }
 }
 SCENES.fight = () => {
-  const T = TX.fight, ser = () => THEME === 'serena';
+  const T = TX.fight, F = CONFIG.fight, ser = () => THEME === 'serena', ri = ([a, b]) => a + Math.floor(Math.random() * (b - a + 1));
   const BX = 98, BY = 324, HX = 252, HY = 318, KB = 2.55;
   const ENEMY = [{ n: T.enemy[0], dmg: 15, kind: 'plate' }, { n: T.enemy[1], dmg: 25, kind: 'lasagna' }, { n: T.enemy[2], dmg: 35, kind: 'roast' }, { n: T.enemy[3], dmg: 40, kind: 'dolci' }];
   const pad = () => CONFIG.controlli === 'croce';
   const btnRects = () => pad() ? [[14, 462, 88, 40], [106, 462, 88, 40], [14, 508, 88, 40], [106, 508, 88, 40]] : [[14, 462, 144, 42], [162, 462, 144, 42], [14, 510, 144, 42], [162, 510, 144, 42]];
   const DP = { cx: 236, cy: 506, s: 20 }, AB = { a: [292, 490, 15], b: [270, 530, 13] };
   return base({
-    phase: 'intro', hp: 150, hpD: 150, bhp: 120, bhpD: 120, turn: 0, scarpetta: true, alka: true, def: false, belly: 0,
+    phase: 'intro', hp: F.hpEroe, hpD: F.hpEroe, bhp: F.hpCenone, bhpD: F.hpCenone, turn: 0, scarpetta: true, alka: true, amaro: true, bonus: 0, def: false, belly: 0, won: false, blockedSaid: false,
     hx: HX, hy: HY, hsy: 1, hshake: 0, bshake: 0, bsq: 1, bjump: 0, bflash: 0, walk: 0, down_: false, freeze: false,
     nums: [], proj: [], flood: [], sub: null, cursor: 0, subCur: 0, msgText: '', msgT: 0, bread: 0, glass: null, press: null,
     enter() { this.msg(T.intro); sfx.boss(); shake(4); this.at(1.4, () => { this.phase = 'menu'; this.msg(T.ask); }); },
     msg(t) { this.msgText = t; this.msgT = this.t; live(t); },
     num(text, x, y, big, heal) { this.nums.push({ text: String(text), x, y, t: 0, big, heal }); sfx.blip(); },
-    hurtBoss(d) { let nb = this.bhp - d; if (nb <= 0) { nb = 1 + Math.floor(Math.random() * 4); this.at(0.5, () => this.msg(T.resist)); } this.bhp = nb; },
-    hurtHero(d) { this.hp = Math.max(1, this.hp - d); },
+    hurtBoss(d) { this.bhp = Math.max(0, this.bhp - d); if (this.bhp <= 0 && !this.won) this.victory(); },
+    hurtHero(d) { this.hp = Math.max(0, this.hp - d); },
     act(fn) { if (this.phase !== 'menu' && this.phase !== 'sub') return; this.phase = 'busy'; this.sub = null; sfx.blip(); fn(); },
     attack() {
-      this.msg(T.attack); const d = 15 + Math.floor(Math.random() * 6);
+      this.msg(T.attack); let d = ri(F.attacco) + this.bonus; const crit = Math.random() < F.critico; if (crit) { d = Math.round(d * 1.5); this.at(0.45, () => this.msg(T.crit)); }
       this.hsy = 0.85; this.at(0.2, () => { this.hsy = 1; this.dash = { t0: this.t, d: 0.16 }; sfx.throw(); });
-      this.at(0.36, () => this.impact(d, false));
+      this.at(0.36, () => this.impact(d, crit));
       this.at(0.62, () => { this.back = { t0: this.t, d: 0.18 }; });
       this.at(1.3, () => this.enemyTurn());
     },
     skillScarpetta() {
       this.scarpetta = false; this.msg(T.scarpetta); this.bread = 1; sfx.charge();
       this.at(0.75, () => { this.dash = { t0: this.t, d: 0.14 }; });
-      this.at(0.9, () => { this.impact(35 + Math.floor(Math.random() * 6), true); this.bread = 0; });
+      this.at(0.9, () => { this.impact(ri(F.scarpetta) + this.bonus, true); this.bread = 0; });
       this.at(1.2, () => { this.back = { t0: this.t, d: 0.2 }; });
       this.at(2.0, () => this.enemyTurn());
     },
     skillBottone() {
       this.msg(T.bottone); this.turnAway = true;
-      this.at(0.25, () => { sfx.pop(); this.def = true; this.belly = 1; parts.push({ x: this.hx - 4, y: this.hy - 18, vx: 70, vy: -160, life: 0.9, c: 4, sz: 3 }); });
+      this.at(0.25, () => { sfx.pop(); this.def = true; this.belly = 1; /* difesa permanente */ parts.push({ x: this.hx - 4, y: this.hy - 18, vx: 70, vy: -160, life: 0.9, c: 4, sz: 3 }); });
       this.at(0.55, () => { this.turnAway = false; this.msg(T.difesa); sfx.success(); });
       this.at(1.6, () => this.enemyTurn());
     },
     useAlka() {
       this.alka = false; this.msg(T.alka); this.glass = { t0: this.t }; sfx.fizz();
-      this.at(1.2, () => { const b0 = this.hp; this.hp = Math.min(150, this.hp + 20); this.num('+' + (this.hp - b0), this.hx, this.hy - 70, false, true); sfx.heal(); });
+      this.at(1.2, () => { const b0 = this.hp; this.hp = Math.min(F.hpEroe, this.hp + F.alka); this.num('+' + (this.hp - b0), this.hx, this.hy - 70, false, true); sfx.heal(); });
       this.at(1.6, () => { this.glass = null; });
       this.at(2.2, () => this.enemyTurn());
+    },
+    useAmaro() { // nuovo strumento: i colpi fanno più danni per il resto della battaglia
+      this.amaro = false; this.msg(T.amaro); this.glass = { t0: this.t, amaro: true }; sfx.fizz();
+      this.at(1.2, () => { this.bonus = F.amaro; this.num('ATT+', this.hx, this.hy - 70, false, true); this.msg(T.amaroOk); sfx.success(); burst(this.hx, this.hy - 40, 12, [3, 4], 90); });
+      this.at(1.6, () => { this.glass = null; });
+      this.at(2.2, () => this.enemyTurn());
+    },
+    victory() { // il Cenone crolla
+      this.won = true; this.phase = 'won'; this.freeze = true; MU.stop(0.3);
+      this.at(0.5, () => { sfx.avalanche(); shake(6); this.bjump = 0.4; burst(BX + 40, BY - 60, 30, [3, 4], 180); });
+      this.at(0.9, () => { this.collapse = this.t; });
+      this.at(1.9, () => { this.msg(T.win); this.cap(T.win, { y: 170, size: 12, dur: 2.4 }); sfx.success(); });
+      this.at(4.4, () => { this.msg(T.winEnd); this.cap(T.winEnd, { y: 170, size: 11, dur: 2.4 }); sfx.voice(); });
+      this.at(7.0, () => CONFIG.provaCenone ? setScene('fight') : go('domande'));
     },
     flee() { this.msg(T.fuga1); this.run = { t0: this.t }; this.at(1.0, () => this.msg(T.fuga2)); this.at(2.0, () => { this.run = null; this.phase = 'menu'; this.msg(T.ask); }); },
     impact(d, big) { this.hurtBoss(d); this.bflash = 0.12; this.bshake = big ? 0.5 : 0.25; shake(big ? 6 : 2); big ? sfx.bigHit() : sfx.hit(); burst(BX + 50, BY - 80, big ? 24 : 12, [3, 4], big ? 160 : 100); this.num(d, BX + 20, BY - 176, big); },
     enemyTurn() {
+      if (this.won) return;
       this.phase = 'enemy';
-      if (this.turn >= 4) { this.finale(); return; }
-      const e = ENEMY[this.turn++]; this.msg(T.uses + ' ' + e.n); this.bsq = 0.92; sfx.charge();
+      const k = this.turn % 4, lap = Math.floor(this.turn / 4), e = ENEMY[k]; this.turn++;
+      let d = ri(F.portate[k]) + F.giro * lap; const miss = Math.random() < F.schivata;
+      if (this.def) d = Math.round(d * F.difesa);
+      if (!miss && d >= this.hp) { this.finale(); return; } // colpo che ti finisce: valanga finale
+      this.msg(T.uses + ' ' + (lap ? T.bis : '') + e.n); this.bsq = 0.92; sfx.charge();
       this.at(0.45, () => { this.bsq = 1; this.bjump = 0.3; this.throwFood(e.kind); });
       this.at(e.kind === 'dolci' ? 1.25 : 0.95, () => {
-        let d = e.dmg; if (this.def) { d = Math.round(d / 2); this.def = false; this.belly = 0.5; this.at(0.3, () => this.msg(T.blocked)); }
+        if (miss) { this.num(T.miss, this.hx, this.hy - 66, false, true); this.msg(T.miss); sfx.nope(); this.dodge = this.t; return; }
+        if (this.def && !this.blockedSaid) { this.blockedSaid = true; this.at(0.3, () => this.msg(T.blocked)); }
         this.hurtHero(d); this.num(d, this.hx, this.hy - 66, false); this.hshake = 0.35; sfx.ouch(); shake(3);
         if (e.kind === 'lasagna') { this.hsy = 0.35; this.at(0.3, () => { this.hsy = 1; }); }
       });
@@ -2018,8 +2040,9 @@ SCENES.fight = () => {
       const back = { label: T.back, ok: true, fn: () => { this.phase = 'menu'; this.sub = null; sfx.blip(); } };
       const r = this.sub === 'skill'
         ? [{ label: T.skills[0] + (this.scarpetta ? '  x1' : '  (USATA)'), ok: this.scarpetta, fn: () => this.scarpetta ? this.act(() => this.skillScarpetta()) : sfx.nope() },
-           { label: T.skills[1], ok: true, fn: () => this.act(() => this.skillBottone()) }, back]
-        : [{ label: T.item + (this.alka ? '  x1' : '  x0'), ok: this.alka, fn: () => this.alka ? this.act(() => this.useAlka()) : sfx.nope() }, back];
+           { label: T.skills[1] + (this.def ? '  (' + T.attiva + ')' : ''), ok: !this.def, fn: () => !this.def ? this.act(() => this.skillBottone()) : sfx.nope() }, back]
+        : [{ label: T.item + (this.alka ? '  x1' : '  x0'), ok: this.alka, fn: () => this.alka ? this.act(() => this.useAlka()) : sfx.nope() },
+           { label: T.item2 + (this.amaro ? '  x1' : '  x0'), ok: this.amaro, fn: () => this.amaro ? this.act(() => this.useAmaro()) : sfx.nope() }, back];
       const w = pad() ? 180 : 292;
       return r.map((o, i) => Object.assign(o, { x: 14, y: 462 + i * 31, w }));
     },
@@ -2075,16 +2098,18 @@ SCENES.fight = () => {
       rf(170, 60, 2, 40, 0); if (S) poly([[154, 110], [188, 110], [180, 98], [162, 98]], P[0]); else { rf(156, 100, 30, 10, 2); rf(156, 100, 30, 2, 3); }
       // nome e vita del Cenone
       text(T.boss, 14, 12, { size: 9, align: 'left', col: 4 });
-      const bw = 292, bf = clamp(this.bhpD / 120, 0, 1);
+      const bw = 292, bf = clamp(this.bhpD / F.hpCenone, 0, 1);
       if (S) { rrect(14, 32, bw, 12, 6, P[1]); rrect(14, 32, Math.max(12, bw * bf), 12, 6, P[4]); }
       else { rf(12, 30, bw + 4, 16, 0); rf(14, 32, bw, 12, 1); rf(14, 32, Math.round(bw * bf), 12, 3); rf(14, 32, Math.round(bw * bf), 3, 4); }
-      text(Math.max(0, Math.round(this.bhpD)) + ' / 120 HP', 306, 50, { size: 7, align: 'right', col: 4 });
+      text(Math.max(0, Math.round(this.bhpD)) + ' / ' + F.hpCenone + ' HP', 306, 50, { size: 7, align: 'right', col: 4 });
       // il Cenone: una montagna di portate
       const idle = this.freeze ? 0 : Math.round(Math.sin(this.t * 2) * 1), bs = this.bshake > 0 ? Math.round(Math.sin(this.t * 80) * 4) : 0, jy = this.bjump > 0 ? -Math.round(Math.sin(this.bjump / 0.3 * Math.PI) * 6) : 0;
-      draw(S ? feastVec() : feastSpr(), BX + bs, BY + idle + jy, KB, { sy: this.bsq, sx: 2 - this.bsq, white: this.bflash > 0 });
+      const cl = this.collapse ? clamp(1 - (this.t - this.collapse) / 0.9, 0, 1) : 1; // il Cenone sconfitto si affloscia
+      if (cl > 0) draw(S ? feastVec() : feastSpr(), BX + bs + (cl < 1 ? Math.sin(this.t * 60) * 2 : 0), BY + idle + jy, KB, { sy: this.bsq * (0.15 + 0.85 * cl), sx: (2 - this.bsq) * (1 + (1 - cl) * 0.5), white: this.bflash > 0 || (cl < 1 && Math.floor(this.t * 12) % 2) });
       // il protagonista, rivolto a sinistra, con la forchetta
       if (!this.down_) {
-        const hs = this.hshake > 0 ? Math.round(Math.sin(this.t * 70) * 3) + 3 : 0, wl = this.run ? (Math.floor(this.walk * 8) % 2 ? 'a' : 'b') : this.dash && !this.back ? 'a' : 'idle';
+        const dg = this.dodge && this.t - this.dodge < 0.45 ? Math.round(Math.sin((this.t - this.dodge) / 0.45 * Math.PI) * 16) : 0;
+        const hs = (this.hshake > 0 ? Math.round(Math.sin(this.t * 70) * 3) + 3 : 0) + dg, wl = this.run ? (Math.floor(this.walk * 8) % 2 ? 'a' : 'b') : this.dash && !this.back ? 'a' : 'idle';
         const facingRight = !!this.turnAway || !!(this.run && this.t - this.run.t0 < 0.5);
         let hspr; const fi = wl === 'a' ? 1 : wl === 'b' ? 2 : 0, br = wl === 'idle' && !this.freeze ? Math.floor(this.t * 1.7) % 2 : 0, bl = (this.t + (GENDER === 'f' ? 1.1 : 0)) % 3.4 < 0.14 ? 1 : 0;
         hspr = S ? heroSpr(this.hp < 50 ? 'sad' : bl && wl === 'idle' ? 'blink' : 'normal', wl) : spr('h16' + GENDER + 'left' + fi + br + bl, () => { // respiro: testa giù di un pixel; battito di ciglia
@@ -2111,24 +2136,23 @@ SCENES.fight = () => {
       // stato del protagonista con avatar, sopra i comandi
       box(8, 394, 304, 58); avatarBox(14, 399, 40, 48);
       text(T.hero, 64, 402, { size: 9, align: 'left', col: 4 });
-      text('HP ' + Math.max(0, Math.round(this.hpD)) + ' / 150', 302, 403, { size: 8, align: 'right', col: 4 });
-      const hf = clamp(this.hpD / 150, 0, 1);
+      text('HP ' + Math.max(0, Math.round(this.hpD)) + ' / ' + F.hpEroe, 302, 403, { size: 8, align: 'right', col: 4 });
+      const hf = clamp(this.hpD / F.hpEroe, 0, 1);
       if (S) { rrect(64, 426, 238, 12, 6, P[1]); if (hf > 0) rrect(64, 426, Math.max(12, 238 * hf), 12, 6, P[4]); }
       else { rf(62, 424, 242, 16, 0); rf(64, 426, 238, 12, 2); rf(64, 426, Math.round(238 * hf), 12, 3); rf(64, 426, Math.round(238 * hf), 3, 4); }
       if (this.def) text('DIFESA', 64, 443, { size: 5, align: 'left', col: 4 });
       // comandi
       box(8, 456, pad() ? 192 : 304, 104);
-      const act = this.phase === 'menu' || this.phase === 'sub', hide = this.phase === 'final' || this.phase === 'defeat';
+      const act = this.phase === 'menu' || this.phase === 'sub', hide = this.phase === 'final' || this.phase === 'defeat' || this.phase === 'won';
       if (!hide) {
-        const cursorAt = (x, y) => { const bl = Math.floor(this.t * 3) % 2 ? 0 : 2; if (S) poly([[x + bl, y], [x + 9 + bl, y + 6], [x + bl, y + 12]], P[4]); else { rf(x + bl, y, 3, 12, 4); rf(x + 3 + bl, y + 2, 3, 8, 4); rf(x + 6 + bl, y + 4, 3, 4, 4); } };
+        const cursorAt = () => { }; // niente freccetta: si sceglie solo toccando i pulsanti
         if (this.phase === 'sub') {
-          this.subRows().forEach((r, i) => { if (S) rrect(r.x, r.y, r.w, 27, 8, P[r.ok ? 2 : 1]); text(r.label, r.x + 20, r.y + (S ? 6 : 9), { size: 7, align: 'left', col: r.ok ? 4 : 2 }); if (i === this.subCur) cursorAt(r.x + 5, r.y + 7); });
+          this.subRows().forEach((r, i) => { if (S) rrect(r.x, r.y, r.w, 27, 8, P[r.ok ? 2 : 1]); else { rf(r.x, r.y, r.w, 27, r.ok ? 3 : 2); rf(r.x + 2, r.y + 2, r.w - 4, 23, 1); } text(r.label, r.x + r.w / 2, r.y + (S ? 6 : 10), { size: 7, align: 'center', col: r.ok ? 4 : 2 }); });
         } else {
           btnRects().forEach(([x, y, w, h], i) => {
             g.globalAlpha = act ? 1 : 0.4;
-            if (S && !pad()) rrect(x, y, w, h, 10, P[this.cursor === i ? 2 : 1]);
-            text(T.menu[i], x + 20, y + (S ? 10 : 15), { size: pad() ? 8 : 10, align: 'left', col: 4 });
-            if (this.cursor === i && act) cursorAt(x + 5, y + 14);
+            if (S) rrect(x, y, w, h, 10, P[act ? 2 : 1]); else { rf(x, y, w, h, 3); rf(x + 2, y + 2, w - 4, h - 4, 1); }
+            text(T.menu[i], x + w / 2, y + (S ? 10 : 15), { size: pad() ? 8 : 10, align: 'center', col: 4 });
             g.globalAlpha = 1;
           });
         }
@@ -2510,7 +2534,7 @@ SCENES.regalo = () => {
     endSmile(ok) {
       this.phase = 'mega'; this.kill(this.hint); this.kill(this.hint2); this.ask = false; this.say = true; live(T.end);
       if (ok) { // sorriso pieno: il parente ci crede
-        this.mode = 'mega'; this.s = 1; sfx.tension();
+        this.mode = 'mega'; this.s = 1; sfx.tension(); this.at(0.5, () => { this.heartT = this.t; sfx.success(); });
         this.at(1.6, () => { this.phase = 'leave'; this.relFace = 'back'; sfx.turn(); });
         this.at(2.3, () => { this.mode = 'dead'; this.say = false; sfx.release(); });
         this.at(3.8, () => go('fuga'));
@@ -2558,6 +2582,7 @@ SCENES.regalo = () => {
       rf(70, 368, 180, 200, 2); rf(70, 368, 180, 8, 4); rf(150, 368, 20, 30, 4);
       draw(relSpr(4, this.relFace, 0), lerp(-60, 22, this.relPeek), 568, 6);
       if (this.ask) bubble(T.ask, 110, 450, { size: 12, tail: 'down', tx: 40, pad: 8 });
+      if (this.heartT) { const u = this.t - this.heartT, px = lerp(-60, 22, this.relPeek) + 44; if (u < 2.6) { const pop = u < .25 ? u / .25 * 1.3 : 1 + Math.sin(u * 7) * .08; draw(spr('heart', () => HEART), px, 446 - u * 14, 3 * pop, { ay: 1 }); } }
       if (this.say) bubble(T.end, 160, 140, { size: 10, tail: 'down', tx: 190, pad: 7, maxW: 250 });
       if (this.nope) bubble(T.nope, 120, 420, { size: 16, tail: 'down', tx: 40, pad: 9, bg: 3, fg: 4 });
       if (this.phase === 'smile' || this.phase === 'mega') {
